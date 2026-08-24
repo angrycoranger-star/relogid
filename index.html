@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relogid — релокация на Кипр для компаний и частных лиц</title>
+  <meta name="description" content="Relogid — сервис релокации на Кипр. Маршрут, документы, жильё и банк берём на себя. Один менеджер ведёт весь кейс.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <!-- Слот под готовый файл логотипа: положите файл в assets/logo.svg (или .png).
+           Пока файла нет — показывается текстовый плейсхолдер. -->
+      <a class="logo" href="#top" aria-label="Relogid — на главную">
+        <img class="logo__img" src="assets/logo.svg" alt="Relogid"
+             onload="this.classList.add('is-ready');this.nextElementSibling.remove()"
+             onerror="this.remove()">
+        <span class="logo__placeholder">Relogid.</span>
+      </a>
+
+      <nav class="header__nav">
+        <a href="#how">Как мы работаем</a>
+        <a href="#services">Услуги</a>
+        <a href="#trust">О нас</a>
+      </nav>
+
+      <a class="btn btn--primary btn--sm header__cta" href="#form">Оставить заявку</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- 1. HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow">Релокация на Кипр под ключ</p>
+        <h1 class="hero__title">Relocation на Кипр без головной боли</h1>
+        <p class="hero__subtitle">
+          Скажите нам, кого нужно перевезти и когда — маршрут, документы, жильё и банк
+          берём на себя. Один менеджер ведёт весь кейс.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#form">Оставить заявку</a>
+          <a class="btn btn--ghost" href="#how">Как мы работаем</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. СЕГМЕНТЫ -->
+    <section class="section section--light" id="segments">
+      <div class="container">
+        <div class="switch" role="tablist" aria-label="Выберите сегмент">
+          <button class="switch__btn is-active" type="button" role="tab"
+                  aria-selected="true" aria-controls="panel-b2b" id="tab-b2b" data-segment="b2b">
+            Для компаний
+          </button>
+          <button class="switch__btn" type="button" role="tab"
+                  aria-selected="false" aria-controls="panel-b2c" id="tab-b2c" data-segment="b2c">
+            Для частных лиц
+          </button>
+        </div>
+
+        <div class="panel" id="panel-b2b" role="tabpanel" aria-labelledby="tab-b2b">
+          <h2 class="panel__title">Переезд сотрудников — как управляемый проект, а не как форс-мажор</h2>
+          <p class="panel__lead">
+            Вы передаёте нам список людей и сроки. Мы берём на себя весь процесс,
+            держим бюджет в одном месте и отчитываемся по каждому кейсу.
+          </p>
+          <ul class="benefits">
+            <li class="benefit">
+              <h3>Снимаем нагрузку с HR, Legal и Compliance</h3>
+              <p>Ваши команды не разбираются в кипрских процедурах и не собирают документы вручную — этим занимаемся мы.</p>
+            </li>
+            <li class="benefit">
+              <h3>Единый бюджет и SLA на группу сотрудников</h3>
+              <p>Прозрачная смета на всю группу и согласованные сроки по каждому этапу — без сюрпризов в середине проекта.</p>
+            </li>
+            <li class="benefit">
+              <h3>Один ответственный за весь процесс</h3>
+              <p>Одна точка контакта вместо переписки с юристами, агентами по недвижимости и банками по отдельности.</p>
+            </li>
+          </ul>
+          <a class="btn btn--primary" href="#form">Оставить заявку</a>
+        </div>
+
+        <div class="panel is-hidden" id="panel-b2c" role="tabpanel" aria-labelledby="tab-b2c" hidden>
+          <h2 class="panel__title">Переезд на Кипр без потери времени и лишнего внимания</h2>
+          <p class="panel__lead">
+            Вы говорите, кто едет и когда. Мы готовим маршрут, документы, жильё и банк —
+            и ведём вашу семью до момента, когда всё уже работает.
+          </p>
+          <ul class="benefits">
+            <li class="benefit">
+              <h3>Переезд без потери времени и публичности</h3>
+              <p>Кейс ведётся конфиденциально, без лишних посредников. Ваше участие — только там, где без вас нельзя.</p>
+            </li>
+            <li class="benefit">
+              <h3>Полное сопровождение семьи</h3>
+              <p>Супруг, дети, школа, медицинская страховка, жильё — считаем и оформляем всех вместе, а не по частям.</p>
+            </li>
+            <li class="benefit">
+              <h3>Персональный кейс-менеджер</h3>
+              <p>С вами один человек от первого разговора до передачи готового результата. Не колл-центр и не общая почта.</p>
+            </li>
+          </ul>
+          <a class="btn btn--primary" href="#form">Оставить заявку</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. КАК МЫ РАБОТАЕМ -->
+    <section class="section" id="how">
+      <div class="container">
+        <h2 class="section__title">Как мы работаем</h2>
+        <p class="section__lead">Пять шагов от первого разговора до завершённого переезда.</p>
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3 class="step__title">Инструктаж по кейсу</h3>
+            <p>Разбираем вводные: кто едет, в какие сроки, какой статус нужен и какие ограничения есть на входе.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3 class="step__title">Case Map: маршрут, сроки, бюджет</h3>
+            <p>Готовим карту кейса — какой путь оптимален, сколько занимает каждый этап и во что это обойдётся.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3 class="step__title">Подготовка документов</h3>
+            <p>Собираем и оформляем комплект: переводы, апостили, справки, заявления. Проверяем всё до подачи.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <h3 class="step__title">Подача и въезд</h3>
+            <p>Подаём документы, сопровождаем на приёмах и в аэропорту, решаем вопросы по месту прибытия.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">05</span>
+            <h3 class="step__title">Завершение и передача</h3>
+            <p>Закрываем финальные шаги — жильё, банк, регистрация — и передаём кейс с полным пакетом документов.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 4. УСЛУГИ -->
+    <section class="section section--light" id="services">
+      <div class="container">
+        <h2 class="section__title">Услуги</h2>
+        <p class="section__lead">Форматы работы для частных лиц и для компаний.</p>
+
+        <h3 class="services__group">Для частных лиц</h3>
+        <div class="cards">
+          <article class="card">
+            <h4 class="card__title">Immigration Only</h4>
+            <p>Только иммиграционная часть: подбор основания, подготовка комплекта документов, подача и получение статуса.</p>
+          </article>
+          <article class="card">
+            <h4 class="card__title">Full Relocation</h4>
+            <p>Статус плюс бытовая часть переезда: жильё, банковский счёт, страховка, регистрация и первые шаги на месте.</p>
+          </article>
+          <article class="card">
+            <h4 class="card__title">Family Relocation</h4>
+            <p>Переезд всей семьёй: статусы для супруга и детей, школа или сад, медицина и жильё под состав семьи.</p>
+          </article>
+          <article class="card">
+            <h4 class="card__title">Premium Concierge</h4>
+            <p>Максимально закрытый формат: приоритетные сроки, личное сопровождение на всех этапах и решение частных задач.</p>
+          </article>
+        </div>
+
+        <h3 class="services__group">Для компаний</h3>
+        <div class="cards cards--two">
+          <article class="card">
+            <h4 class="card__title">Corporate Mobility Project</h4>
+            <p>Разовый проект по релокации группы сотрудников: единая смета, план по срокам, отчётность по каждому кейсу.</p>
+          </article>
+          <article class="card">
+            <h4 class="card__title">Mobility Desk</h4>
+            <p>Постоянный внешний отдел мобильности: обрабатываем поток переездов и запросов на регулярной основе.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ДОВЕРИЕ -->
+    <section class="section" id="trust">
+      <div class="container">
+        <div class="trust">
+          <div class="trust__item">
+            <p class="trust__value">100+</p>
+            <p class="trust__text">На Кипре уже завершено более 100 кейсов за 5 лет</p>
+          </div>
+          <div class="trust__item">
+            <p class="trust__value">1</p>
+            <p class="trust__text">Единый ответственный менеджер на весь процесс</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ФОРМА -->
+    <section class="section section--navy" id="form">
+      <div class="container container--narrow">
+        <h2 class="section__title section__title--invert">Оставить заявку</h2>
+        <p class="section__lead section__lead--invert">
+          Расскажите о задаче — вернёмся с Case Map: маршрут, сроки и бюджет по вашему кейсу.
+        </p>
+
+        <form class="form" id="lead-form" novalidate>
+          <div class="switch switch--form" role="tablist" aria-label="Тип заявки">
+            <button class="switch__btn is-active" type="button" role="tab"
+                    aria-selected="true" aria-controls="fields-company" data-form-type="company">
+              Я представляю компанию
+            </button>
+            <button class="switch__btn" type="button" role="tab"
+                    aria-selected="false" aria-controls="fields-person" data-form-type="person">
+              Я физлицо
+            </button>
+          </div>
+
+          <input type="hidden" name="type" id="lead-type" value="company">
+
+          <!-- Компания -->
+          <div class="fields" id="fields-company">
+            <label class="field">
+              <span class="field__label">Название компании</span>
+              <input type="text" name="company" autocomplete="organization" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Контактное лицо</span>
+              <input type="text" name="contactName" autocomplete="name" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон</span>
+              <input type="tel" name="phone" autocomplete="tel" required>
+            </label>
+            <label class="field">
+              <span class="field__label">Кол-во сотрудников для релокации</span>
+              <input type="number" name="employees" min="1" step="1" inputmode="numeric" required>
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Комментарий</span>
+              <textarea name="comment" rows="4" placeholder="Сроки, страны выезда, особые условия"></textarea>
+            </label>
+          </div>
+
+          <!-- Физлицо -->
+          <div class="fields is-hidden" id="fields-person" hidden>
+            <label class="field">
+              <span class="field__label">Имя</span>
+              <input type="text" name="name" autocomplete="name" required disabled>
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input type="email" name="email" autocomplete="email" required disabled>
+            </label>
+            <label class="field">
+              <span class="field__label">Телефон</span>
+              <input type="tel" name="phone" autocomplete="tel" required disabled>
+            </label>
+            <label class="field">
+              <span class="field__label">Кто едет</span>
+              <select name="who" required disabled>
+                <option value="alone">Только я</option>
+                <option value="family">С семьёй</option>
+              </select>
+            </label>
+            <label class="field field--full">
+              <span class="field__label">Комментарий</span>
+              <textarea name="comment" rows="4" placeholder="Желаемые сроки, состав семьи, текущий статус" disabled></textarea>
+            </label>
+          </div>
+
+          <button class="btn btn--primary btn--wide" type="submit">
+            Отправить заявку — получите Case Map бесплатно
+          </button>
+          <p class="form__note" id="form-note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 7. ФУТЕР -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Relogid.</span>
+        <p class="footer__tagline">Релокация на Кипр для компаний и частных лиц.</p>
+      </div>
+      <div class="footer__contacts">
+        <a href="mailto:hello@relogid.com">hello@relogid.com</a>
+        <a href="tel:+35700000000">+357 00 000 000</a>
+        <span>Limassol, Cyprus</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year">2026</span> Relogid</span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
