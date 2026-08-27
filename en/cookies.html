@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookie Policy — Relogid</title>
+  <meta name="description" content="Relogid does not use cookies for analytics or advertising. What happens when you open the site and how to limit data collection.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://relogid.com/en/cookies">
+  <link rel="alternate" hreflang="ru" href="https://relogid.com/cookies">
+  <link rel="alternate" hreflang="en" href="https://relogid.com/en/cookies">
+  <link rel="alternate" hreflang="x-default" href="https://relogid.com/en/cookies">
+  <meta name="theme-color" content="#0B1F4D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="/" aria-label="Relogid">
+        <img class="logo__img" src="../assets/logo.svg" alt="Relogid"
+             onload="this.classList.add('is-ready');this.nextElementSibling.remove()"
+             onerror="this.remove()">
+        <span class="logo__placeholder">Relogid.</span>
+      </a>
+
+      <nav class="header__nav">
+        <a href="/">Home</a>
+      </nav>
+
+      <div class="lang-switch">
+        <a href="/cookies">RU</a>
+        <a href="/en/cookies" class="is-active">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="container container--narrow">
+      <p class="legal__back"><a href="/">← Back to home</a></p>
+      <h1 class="legal__title">Cookie Policy</h1>
+      <p class="legal__meta">Last updated: 27 August 2026</p>
+
+      <p class="legal__lead">In short: relogid.com does not use cookies for analytics,
+      advertising or visitor tracking. That is why you are not shown a cookie consent
+      banner — by design, not by oversight.</p>
+
+      <h2>1. What cookies are</h2>
+      <p>A cookie is a small text file that a website stores in your browser so it can
+      recognise you on later visits. Similar technologies fall into the same category:
+      localStorage, sessionStorage and tracking pixels.</p>
+
+      <h2>2. Which cookies this website uses</h2>
+      <p>None. We set no cookies of our own and we do not embed Google Analytics,
+      Meta Pixel or any other web analytics tool. We do not use localStorage
+      or sessionStorage. We do not build visitor profiles and we do not share data
+      with advertising networks.</p>
+      <p>The enquiry form works without cookies: your data is sent directly when you press
+      the submit button and nothing is stored in your browser.</p>
+
+      <h2>3. What does happen when you open the site</h2>
+      <p>Two things worth stating plainly, even though they are not technically cookies.</p>
+      <p><strong>Server logs.</strong> Our hosting provider, Vercel, records technical
+      request data: IP address, browser type, page requested, date and time. Without this
+      the site cannot operate or defend itself against attacks. The legal basis is
+      legitimate interest, Article 6(1)(f) GDPR.</p>
+      <p><strong>Google Fonts.</strong> The site uses the Manrope typeface, which your browser
+      loads from Google servers. During that request your IP address becomes known to
+      Google Ireland Ltd. This happens automatically when the page opens, before you take
+      any action.</p>
+
+      <h2>4. How to limit data collection on your side</h2>
+      <p>Since we set no cookies, there is no consent to withdraw. If you want to further
+      limit data exchange with external services, this is done through browser settings
+      or extensions:</p>
+      <ul class="legal__list">
+        <li>blocking third-party requests — extensions such as uBlock Origin;</li>
+        <li>blocking cookies and storage — the privacy section of your browser settings;</li>
+        <li>private browsing mode — session data is discarded when you close the window.</li>
+      </ul>
+      <p>The site remains fully functional with third-party requests blocked: without the
+      Google font the text renders in a system typeface and the form continues to work.</p>
+
+      <h2>5. Changes</h2>
+      <p>If we ever add analytics, we will update this page and introduce a consent banner
+      before any non-essential cookies are set.</p>
+
+      <h2>6. Questions</h2>
+      <p>Write to <span class="fill">privacy@relogid.com</span>. For how we handle personal data in general, see our
+      <a href="/en/privacy">Privacy Policy</a>.</p>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Relogid.</span>
+        <p class="footer__tagline">Relocation to Cyprus for companies and individuals.</p>
+      </div>
+      <div class="footer__contacts">
+        <a href="mailto:hello@relogid.com">hello@relogid.com</a>
+        <a href="tel:+35700000000">+357 00 000 000</a>
+        <span>Limassol, Cyprus</span>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <a href="/en/privacy">Privacy Policy</a>
+      <a href="/en/cookies">Cookie Policy</a>
+      <a href="/en/terms">Terms of Use</a>
+      <a href="/en/contacts">Contact and Company Details</a>
+    </div>
+    <div class="container footer__bottom">
+      <span>&copy; <span id="year">2026</span> Relogid</span>
+    </div>
+  </footer>
+
+  <script>
+    var y = document.getElementById('year');
+    if (y) y.textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>

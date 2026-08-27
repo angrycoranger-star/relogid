@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and Company Details — Relogid</title>
+  <meta name="description" content="Relogid company details, client contacts and data protection requests.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://relogid.com/en/contacts">
+  <link rel="alternate" hreflang="ru" href="https://relogid.com/contacts">
+  <link rel="alternate" hreflang="en" href="https://relogid.com/en/contacts">
+  <link rel="alternate" hreflang="x-default" href="https://relogid.com/en/contacts">
+  <meta name="theme-color" content="#0B1F4D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a class="logo" href="/" aria-label="Relogid">
+        <img class="logo__img" src="../assets/logo.svg" alt="Relogid"
+             onload="this.classList.add('is-ready');this.nextElementSibling.remove()"
+             onerror="this.remove()">
+        <span class="logo__placeholder">Relogid.</span>
+      </a>
+
+      <nav class="header__nav">
+        <a href="/">Home</a>
+      </nav>
+
+      <div class="lang-switch">
+        <a href="/contacts">RU</a>
+        <a href="/en/contacts" class="is-active">EN</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal">
+    <div class="container container--narrow">
+      <p class="legal__back"><a href="/">← Back to home</a></p>
+      <h1 class="legal__title">Contact and Company Details</h1>
+      <p class="legal__meta">Last updated: 27 August 2026</p>
+
+      <p class="legal__lead">Company details and ways to reach us. If your question concerns
+      a relocation case, the fastest route is the enquiry form — we come back with a Case Map.</p>
+
+      <h2>Company details</h2>
+      <div class="table-wrap">
+        <table class="legal__table">
+          <tbody>
+            <tr><th>Legal name</th><td><span class="fill">Relogid Ltd</span></td></tr>
+            <tr><th>Registration number</th><td><span class="fill">HE 000000</span></td></tr>
+            <tr><th>Jurisdiction</th><td>Republic of Cyprus</td></tr>
+            <tr><th>Registered address</th><td><span class="fill">1 Example Street, Office 1, 3010 Limassol, Cyprus</span></td></tr>
+            <tr><th>Email</th><td><span class="fill">hello@relogid.com</span></td></tr>
+            <tr><th>Phone</th><td><span class="fill">+357 00 000 000</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How to reach us</h2>
+      <ul class="legal__list">
+        <li><strong>Relocation services</strong> — the form on the
+        <a href="/#form">home page</a> or <span class="fill">hello@relogid.com</span>. We reply on business days,
+        usually within one working day.</li>
+        <li><strong>Data protection</strong> — <span class="fill">privacy@relogid.com</span>. Data subject requests
+        are answered within one month, see our <a href="/en/privacy">Privacy Policy</a>.</li>
+        <li><strong>Corporate projects and Mobility Desk</strong> — <span class="fill">hello@relogid.com</span>,
+        stating the number of employees and your target timeline.</li>
+      </ul>
+
+      <h2>Business hours</h2>
+      <p>Monday to Friday, 09:00–18:00 Cyprus time (EET/EEST). Enquiries are accepted
+      around the clock and answered on the next business day.</p>
+
+      <h2>Legal documents</h2>
+      <ul class="legal__list">
+        <li><a href="/en/privacy">Privacy Policy</a></li>
+        <li><a href="/en/cookies">Cookie Policy</a></li>
+        <li><a href="/en/terms">Terms of Use</a></li>
+      </ul>
+
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand">
+        <span class="footer__logo">Relogid.</span>
+        <p class="footer__tagline">Relocation to Cyprus for companies and individuals.</p>
+      </div>
+      <div class="footer__contacts">
+        <a href="mailto:hello@relogid.com">hello@relogid.com</a>
+        <a href="tel:+35700000000">+357 00 000 000</a>
+        <span>Limassol, Cyprus</span>
+      </div>
+    </div>
+    <div class="container footer__legal">
+      <a href="/en/privacy">Privacy Policy</a>
+      <a href="/en/cookies">Cookie Policy</a>
+      <a href="/en/terms">Terms of Use</a>
+      <a href="/en/contacts">Contact and Company Details</a>
+    </div>
+    <div class="container footer__bottom">
+      <span>&copy; <span id="year">2026</span> Relogid</span>
+    </div>
+  </footer>
+
+  <script>
+    var y = document.getElementById('year');
+    if (y) y.textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
