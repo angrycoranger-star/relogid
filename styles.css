@@ -111,7 +111,7 @@ textarea:focus-visible {
 }
 /* Слот под логотип: фиксированная высота, файл подставляется в assets/logo.svg */
 .logo { display: inline-flex; align-items: center; }
-.logo__img { display: none; height: 28px; width: auto; }
+.logo__img { display: none; height: 34px; width: auto; }
 .logo__img.is-ready { display: block; }
 .logo__placeholder {
   display: inline-flex;
