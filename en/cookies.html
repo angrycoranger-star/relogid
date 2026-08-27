@@ -11,9 +11,7 @@
   <link rel="alternate" hreflang="en" href="https://relogid.com/en/cookies">
   <link rel="alternate" hreflang="x-default" href="https://relogid.com/en/cookies">
   <meta name="theme-color" content="#0B1F4D">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="../assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../styles.css">
 </head>
 <body>
@@ -62,15 +60,14 @@
       the submit button and nothing is stored in your browser.</p>
 
       <h2>3. What does happen when you open the site</h2>
-      <p>Two things worth stating plainly, even though they are not technically cookies.</p>
+      <p>One thing worth stating plainly, even though it is not technically a cookie.</p>
       <p><strong>Server logs.</strong> Our hosting provider, Vercel, records technical
       request data: IP address, browser type, page requested, date and time. Without this
       the site cannot operate or defend itself against attacks. The legal basis is
       legitimate interest, Article 6(1)(f) GDPR.</p>
-      <p><strong>Google Fonts.</strong> The site uses the Manrope typeface, which your browser
-      loads from Google servers. During that request your IP address becomes known to
-      Google Ireland Ltd. This happens automatically when the page opens, before you take
-      any action.</p>
+      <p>Nothing else happens. The site typeface is hosted on our own domain, and there are
+      no external CDNs, widgets or social buttons on the pages — so opening the site makes
+      no request to any third-party server.</p>
 
       <h2>4. How to limit data collection on your side</h2>
       <p>Since we set no cookies, there is no consent to withdraw. If you want to further
@@ -81,8 +78,8 @@
         <li>blocking cookies and storage — the privacy section of your browser settings;</li>
         <li>private browsing mode — session data is discarded when you close the window.</li>
       </ul>
-      <p>The site remains fully functional with third-party requests blocked: without the
-      Google font the text renders in a system typeface and the form continues to work.</p>
+      <p>Blockers will change nothing on our site — there is nothing to block:
+      our pages make no third-party requests.</p>
 
       <h2>5. Changes</h2>
       <p>If we ever add analytics, we will update this page and introduce a consent banner

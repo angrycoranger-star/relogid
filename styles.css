@@ -1,3 +1,15 @@
+/* Manrope — вариативный шрифт, размещён на своём домене.
+   Лицензия SIL Open Font License 1.1, текст в assets/fonts/OFL.txt.
+   Одна ось wght 200-800 покрывает все начертания сайта. */
+@font-face {
+  font-family: "Manrope";
+  src: url("assets/fonts/manrope-var.woff2") format("woff2-variations"),
+       url("assets/fonts/manrope-var.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ===== Relogid — базовые токены ===== */
 :root {
   --navy: #0B1F4D;
@@ -119,7 +131,6 @@ textarea:focus-visible {
   background: linear-gradient(180deg, var(--bg-light) 0%, var(--bg) 100%);
   padding: 56px 0 64px;
 }
-.hero__inner { max-width: 780px; }
 .eyebrow {
   display: inline-block;
   margin-bottom: 16px;
@@ -131,7 +142,10 @@ textarea:focus-visible {
   font-weight: 600;
   letter-spacing: .01em;
 }
+/* Ширину ограничивают сами блоки текста, а не контейнер: если сузить
+   контейнер, колонка центруется и hero уезжает вправо от общей сетки. */
 .hero__title {
+  max-width: 780px;
   font-size: 34px;
   letter-spacing: -.02em;
   margin-bottom: 18px;
