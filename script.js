@@ -79,9 +79,21 @@
   /* ---------- Отправка формы ---------- */
   var form = document.getElementById('lead-form');
 
+  var submitButton = form ? form.querySelector('button[type="submit"]') : null;
+  var submitLabel = submitButton ? submitButton.textContent : '';
+  var sending = false;
+
+  function setSending(state) {
+    sending = state;
+    if (!submitButton) return;
+    submitButton.disabled = state;
+    submitButton.textContent = state ? 'Отправляем…' : submitLabel;
+  }
+
   if (form) {
-    form.addEventListener('submit', function (event) {
+    form.addEventListener('submit', async function (event) {
       event.preventDefault();
+      if (sending) return;
 
       if (!form.checkValidity()) {
         form.querySelectorAll(':invalid').forEach(function (el) {
@@ -100,21 +112,44 @@
       new FormData(form).forEach(function (value, key) {
         data[key] = typeof value === 'string' ? value.trim() : value;
       });
-      data.submittedAt = new Date().toISOString();
-
-      // TODO: заменить на отправку в Telegram-бот отдельным шагом.
-      console.log('Relogid lead:', data);
 
       var currentType = data.type;
-      form.reset();
-      if (typeInput) typeInput.value = currentType; // reset() вернул бы значение по умолчанию
-      form.querySelectorAll('.is-touched').forEach(function (el) {
-        el.classList.remove('is-touched');
-      });
-
+      setSending(true);
       if (note) {
-        note.textContent = 'Заявка принята. Свяжемся с вами и пришлём Case Map.';
-        note.className = 'form__note is-success';
+        note.textContent = '';
+        note.className = 'form__note';
+      }
+
+      try {
+        var response = await fetch('/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+
+        var payload = await response.json().catch(function () { return {}; });
+
+        if (!response.ok || !payload.ok) {
+          throw new Error(payload.error || 'Не удалось отправить заявку.');
+        }
+
+        form.reset();
+        if (typeInput) typeInput.value = currentType; // reset() вернул бы значение по умолчанию
+        form.querySelectorAll('.is-touched').forEach(function (el) {
+          el.classList.remove('is-touched');
+        });
+
+        if (note) {
+          note.textContent = 'Заявка принята. Свяжемся с вами и пришлём Case Map.';
+          note.className = 'form__note is-success';
+        }
+      } catch (err) {
+        if (note) {
+          note.textContent = err.message + ' Напишите нам на hello@relogid.com — ответим тем же составом.';
+          note.className = 'form__note is-error';
+        }
+      } finally {
+        setSending(false);
       }
     });
   }

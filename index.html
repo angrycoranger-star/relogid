@@ -243,6 +243,13 @@
 
           <input type="hidden" name="type" id="lead-type" value="company">
 
+          <!-- Honeypot: поле скрыто от людей, его заполняют только спам-боты. -->
+          <div class="honeypot" aria-hidden="true">
+            <label>Website
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
+
           <!-- Компания -->
           <div class="fields" id="fields-company">
             <label class="field">

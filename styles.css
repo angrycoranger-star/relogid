@@ -291,6 +291,14 @@ textarea:focus-visible {
 .form__note.is-error { color: #FFB3A7; }
 .form__note.is-success { color: #7FE3C8; }
 
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* ===== Футер ===== */
 .footer { background: var(--navy); color: rgba(255, 255, 255, .72); padding: 40px 0 24px; }
 .footer__inner { display: grid; gap: 24px; }
