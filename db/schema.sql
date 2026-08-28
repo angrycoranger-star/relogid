@@ -1,5 +1,12 @@
--- Схема блога. Выполните один раз на боевой базе:
+-- Схема блога.
+--
+-- Обычно применять вручную не нужно: в панели /admin есть кнопка
+-- «Создать таблицы», которая выполняет ровно этот же SQL.
+--
+-- Если всё же нужно вручную:
 --   psql "$POSTGRES_URL" -f db/schema.sql
+--
+-- Источник правды — api/_lib/schema.js; тест сверяет совпадение.
 
 CREATE TABLE IF NOT EXISTS posts (
   id            SERIAL PRIMARY KEY,
@@ -15,8 +22,6 @@ CREATE TABLE IF NOT EXISTS posts (
 
 CREATE INDEX IF NOT EXISTS posts_public_idx ON posts (status, published_at DESC);
 
--- Вопросы посетителей. На сайте не публикуются: это канал обращений,
--- поэтому здесь лежат персональные данные и срок хранения ограничен.
 CREATE TABLE IF NOT EXISTS questions (
   id          SERIAL PRIMARY KEY,
   post_id     INTEGER REFERENCES posts (id) ON DELETE SET NULL,

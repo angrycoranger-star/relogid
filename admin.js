@@ -68,12 +68,59 @@
           method: 'POST',
           body: JSON.stringify({ password: form.password.value })
         });
-        showPosts();
+        await routeAfterLogin();
       } catch (err) {
         note(noteEl, err.message, 'error');
         form.password.value = '';
         form.password.focus();
       } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  // После входа решаем, куда вести: если таблиц нет, сначала настройка.
+  async function routeAfterLogin() {
+    try {
+      var state = await api('/api/admin/setup');
+      if (!state.ready) return showSetup(state);
+    } catch (err) {
+      // Если и это не отвечает — покажем список, там будет понятная ошибка.
+    }
+    showPosts();
+  }
+
+  /* ---------- Настройка базы ---------- */
+
+  async function showSetup(state) {
+    chrome(false);
+    render('tpl-setup');
+
+    var statusEl = document.getElementById('setup-status');
+    var noteEl = document.getElementById('setup-note');
+    var button = document.getElementById('setup-run');
+
+    statusEl.textContent = state.connected
+      ? 'База подключена, но таблиц ещё нет.'
+      : (state.error || 'База недоступна.');
+
+    // Без подключения создавать нечего: сначала переменная окружения.
+    button.disabled = !state.connected;
+
+    button.addEventListener('click', async function () {
+      button.disabled = true;
+      note(noteEl, 'Создаём таблицы…');
+      try {
+        var result = await api('/api/admin/setup', { method: 'POST' });
+        if (result.ready) {
+          note(noteEl, 'Готово. Таблицы созданы.', 'success');
+          setTimeout(showPosts, 700);
+        } else {
+          note(noteEl, 'Таблицы создать не удалось. Проверьте логи функции.', 'error');
+          button.disabled = false;
+        }
+      } catch (err) {
+        note(noteEl, err.message, 'error');
         button.disabled = false;
       }
     });
@@ -384,8 +431,8 @@
           'переменные окружения ADMIN_PASSWORD и SESSION_SECRET.</p>';
         return;
       }
-      if (session.authorised) showPosts();
-      else showLogin();
+      if (!session.authorised) return showLogin();
+      await routeAfterLogin();
     } catch (err) {
       main.innerHTML = '';
       var p = document.createElement('p');

@@ -46,6 +46,19 @@
     </section>
   </template>
 
+  <!-- Настройка базы -->
+  <template id="tpl-setup">
+    <section class="admin__login">
+      <h1>Осталось создать таблицы</h1>
+      <p class="admin__hint" id="setup-status"></p>
+      <p class="admin__hint">Кнопка создаст две таблицы — для постов и для вопросов.
+        Нажимать можно сколько угодно раз: если таблицы уже есть, ничего не изменится
+        и данные не пострадают.</p>
+      <button class="btn btn--primary" id="setup-run" type="button">Создать таблицы</button>
+      <p class="admin__note" id="setup-note" role="status" aria-live="polite"></p>
+    </section>
+  </template>
+
   <!-- Список постов -->
   <template id="tpl-posts">
     <section>
