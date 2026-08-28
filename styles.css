@@ -318,6 +318,95 @@ textarea:focus-visible {
 }
 
 
+/* ===== Баннер согласия ===== */
+.consent {
+  position: fixed;
+  z-index: 60;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--navy);
+  color: rgba(255, 255, 255, .86);
+  border-top: 3px solid var(--accent);
+  box-shadow: 0 -8px 32px rgba(6, 30, 76, .28);
+}
+.consent__inner {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 22px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.consent__title { font-size: 18px; color: var(--white); margin: 0; }
+.consent__text { font-size: 15px; line-height: 1.55; margin: 0; max-width: 74ch; }
+.consent__link {
+  font-size: 14px;
+  color: rgba(255, 255, 255, .86);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  align-self: flex-start;
+}
+.consent__link:hover { color: var(--white); }
+
+.consent__details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 0 4px;
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.consent__necessary { font-size: 14px; color: rgba(255, 255, 255, .62); margin: 0; }
+.consent__group {
+  display: grid;
+  grid-template-columns: 18px 1fr;
+  gap: 12px;
+  align-items: start;
+  cursor: pointer;
+}
+.consent__box { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
+.consent__group-name { display: block; font-size: 15px; font-weight: 600; color: var(--white); }
+.consent__group-note { display: block; font-size: 13.5px; color: rgba(255, 255, 255, .62); margin-top: 2px; }
+
+.consent__actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.consent__btn {
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+.consent__btn--primary { background: var(--accent-strong); color: var(--white); }
+.consent__btn--primary:hover { background: var(--accent-hover); }
+.consent__btn--ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255, 255, 255, .38);
+}
+.consent__btn--ghost:hover { border-color: var(--white); }
+.consent__btn--quiet {
+  background: transparent;
+  color: rgba(255, 255, 255, .78);
+  border-color: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 12px 4px;
+}
+.consent__btn--quiet:hover { color: var(--white); }
+.consent__btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.consent .is-hidden { display: none !important; }
+
+@media (min-width: 720px) {
+  .consent__inner { padding: 26px 20px 28px; }
+  .consent__actions { flex-direction: row; align-items: center; justify-content: flex-end; }
+  .consent__btn--quiet { margin-right: auto; }
+}
+
 /* ===== Страница 404 ===== */
 .notfound { padding: 64px 0 72px; }
 .notfound__code {

@@ -89,10 +89,15 @@
       <p><strong>Technical data.</strong> Our hosting provider automatically records server
       log data: IP address, browser type, date and time of the request. These records are
       necessary to operate and secure the website.</p>
-      <p><strong>Visit data.</strong> We keep an anonymous count of visits: how many people
-      opened a page, which source they came from, which country and device type. Individual
-      visitors are not identified, no cookies are set, no profiles are built and no advertising
-      is targeted. See our <a href="/en/cookies">Cookie Policy</a> for details.</p>
+      <p><strong>Cookieless visit data.</strong> We keep an anonymous count of visits:
+      how many people opened a page, which source they came from, which country and device type.
+      Individual visitors are not identified, no cookies are set and no profiles are built.
+      This runs at all times and requires no consent.</p>
+      <p><strong>Data from Google and Yandex counters.</strong> If you have given consent,
+      counters from Google and Yandex.Metrica are loaded. They store an identifier in your browser
+      and collect information about how you reached the site and which pages you opened. We need
+      this to understand which advertising campaigns bring enquiries. Without your consent these
+      counters are not loaded. See our <a href="/en/cookies">Cookie Policy</a> for details.</p>
 
       <h2>3. Purposes and legal bases</h2>
       <div class="table-wrap">
@@ -124,6 +129,11 @@
               <td>Article 6(1)(f) GDPR — legitimate interest in protecting our infrastructure</td>
             </tr>
             <tr>
+              <td>Measuring advertising campaigns on Google and Yandex</td>
+              <td>Counter data: referring source, pages viewed, identifier stored in your browser</td>
+              <td>Article 6(1)(a) GDPR — your consent, which you may withdraw at any time</td>
+            </tr>
+            <tr>
               <td>Compliance with legal obligations, including tax and AML requirements</td>
               <td>Data required by law</td>
               <td>Article 6(1)(c) GDPR — compliance with a legal obligation</td>
@@ -144,11 +154,15 @@
         through this service, so the content of your enquiry is transmitted to it.</li>
         <li><strong>Microsoft Ireland Operations Ltd</strong> — corporate email on the
         relogid.com domain, where correspondence is conducted by email.</li>
+        <li><strong>Google Ireland Ltd and Google LLC</strong> — with your consent only:
+        visit statistics and attribution of enquiries coming from Google advertising.</li>
+        <li><strong>Yandex LLC</strong> — with your consent only: attribution of enquiries
+        coming from Yandex Direct advertising.</li>
       </ul>
-      <p>There are no third-party fonts, counters or widgets on the site: every page
-      resource, including the statistics script, is served from our own domain, so simply
-      browsing the site does not disclose your IP address to any third-party service
-      directly from your browser.</p>
+      <p>Until you give consent, the page makes no request to any third-party server:
+      the typeface, the styling and the anonymous statistics script are all served from our own
+      domain. Third-party counters appear in the page only after consent and are removed
+      if you withdraw it.</p>
       <p>Data may be disclosed to public authorities where required by law.</p>
 
       <h2>5. Transfers outside the EEA</h2>
@@ -157,6 +171,11 @@
       Commission&#39;s Standard Contractual Clauses or other mechanisms provided for in
       Chapter V GDPR, including, where applicable, the provider&#39;s participation
       in the EU–US Data Privacy Framework.</p>
+      <p>On Yandex.Metrica specifically: data is transferred to Russia, for which the European
+      Commission has issued no adequacy decision. Such a transfer is possible only on the basis of
+      Standard Contractual Clauses together with a transfer impact assessment, and it takes place
+      solely with your explicit consent. If you have not given it, or have withdrawn it,
+      no transfer occurs.</p>
       <p>A copy of the applicable safeguards can be requested at privacy@relogid.com.</p>
 
       <h2>6. How long we keep data</h2>
@@ -183,7 +202,10 @@
         <li>withdraw consent where processing is based on consent — this does not affect
         the lawfulness of processing before withdrawal.</li>
       </ul>
-      <p>To exercise these rights, write to privacy@relogid.com. We respond within one month
+      <p>Consent to the Google and Yandex counters can be withdrawn without writing to us:
+      use the <strong>Cookie settings</strong> link in the footer of any page. Withdrawal takes
+      effect from the next page load and does not affect the lawfulness of processing before it.</p>
+      <p>To exercise the remaining rights, write to privacy@relogid.com. We respond within one month
       of receiving your request. Where a request is complex, the period may be extended
       by a further two months; we will inform you and explain the reason.</p>
 
@@ -241,6 +263,7 @@
   <!-- Vercel Web Analytics: скрипт отдаётся с нашего домена, cookie не ставит.
        Работает только когда аналитика включена в панели проекта. -->
   <script defer src="/_vercel/insights/script.js"></script>
+  <script src="/consent.js?v=1"></script>
 
   <script>
     var y = document.getElementById('year');

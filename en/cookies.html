@@ -56,61 +56,80 @@
       <h1 class="legal__title">Cookie Policy</h1>
       <p class="legal__meta">Last updated: 27 August 2026</p>
 
-      <p class="legal__lead">In short: relogid.com does not use cookies for analytics,
-      advertising or visitor tracking. That is why you are not shown a cookie consent
-      banner — by design, not by oversight.</p>
+      <p class="legal__lead">There are two separate stories on this site. Anonymous visit counting
+      works without cookies and is always on. Counters from Google and Yandex store data in your
+      browser and load only after you consent — before that they are not loaded at all.</p>
 
       <h2>1. What cookies are</h2>
-      <p>A cookie is a small text file that a website stores in your browser so it can
-      recognise you on later visits. Similar technologies fall into the same category:
-      localStorage, sessionStorage and tracking pixels.</p>
+      <p>A cookie is a small file a website stores in your browser so it can recognise you on later
+      visits. Similar technologies fall into the same category: localStorage, sessionStorage
+      and tracking pixels.</p>
 
-      <h2>2. Which cookies this website uses</h2>
-      <p>None. We set no cookies of our own and we do not use localStorage or
-      sessionStorage. We do not embed Google Analytics, Yandex.Metrica, Meta Pixel
-      or any other tool that follows a visitor across websites. We do not build visitor
-      profiles and we do not share data with advertising networks.</p>
-
-      <h2>3. Cookieless visit statistics</h2>
-      <p>We do need to know how many people reach the site and where from, so we use
-      a cookieless visit counter — Vercel Web Analytics. It records only aggregate
-      information about a visit: the page opened, the referring source, country
-      and device type.</p>
-      <p>Your device is not marked in the process: nothing is written to your browser,
-      and the counter cannot link two of your visits together or recognise you on another
-      website. The statistics script is served from our own domain, not from a third-party
-      server.</p>
-      <p>This is why there is no consent banner: consent is required by law for storing
-      data on your device and for tracking, and neither happens here. The legal basis
-      is legitimate interest, Article 6(1)(f) GDPR.</p>
-      <p>The enquiry form works without cookies: your data is sent directly when you press
-      the submit button and nothing is stored in your browser.</p>
-
-      <h2>4. What else happens when you open the site</h2>
-      <p>One more thing worth stating plainly, even though it is not technically a cookie.</p>
-      <p><strong>Server logs.</strong> Our hosting provider, Vercel, records technical
-      request data: IP address, browser type, page requested, date and time. Without this
-      the site cannot operate or defend itself against attacks. The legal basis is
-      legitimate interest, Article 6(1)(f) GDPR.</p>
-      <p>Nothing else happens. The site typeface and the statistics script are hosted
-      on our own domain, and there are no external CDNs, widgets or social buttons on the
-      pages — so opening the site makes no request to any third-party server.</p>
-
-      <h2>5. How to limit data collection on your side</h2>
-      <p>Since we set no cookies, there is no consent to withdraw. If you want to further
-      limit data exchange with external services, this is done through browser settings
-      or extensions:</p>
+      <h2>2. What runs at all times, without consent</h2>
+      <p>We set no cookies of our own. One browser-storage entry is used: your choice on the consent
+      banner — which counters you allowed and when. Without it we would have to ask you again on
+      every page. Such an entry is strictly necessary and does not require consent.</p>
+      <p>The following also runs at all times:</p>
       <ul class="legal__list">
-        <li>blocking third-party requests — extensions such as uBlock Origin;</li>
-        <li>blocking cookies and storage — the privacy section of your browser settings;</li>
-        <li>private browsing mode — session data is discarded when you close the window.</li>
+        <li><strong>Anonymous visit counting</strong> — Vercel Web Analytics. It records aggregate
+        information about a visit: the page opened, referring source, country and device type.
+        It works without cookies, does not mark your device and cannot link two of your visits
+        or recognise you on another website.</li>
+        <li><strong>Server logs</strong> — our host records IP address, browser type, page requested,
+        date and time. Without this the site cannot operate or defend itself against attacks.</li>
       </ul>
-      <p>Blockers will change nothing on our site — there is nothing to block:
-      our pages make no third-party requests.</p>
+      <p>The legal basis for both is legitimate interest, Article 6(1)(f) GDPR.</p>
+
+      <h2>3. What loads only with your consent</h2>
+      <p>We need these counters to measure advertising campaigns. Until you press &#8220;Accept&#8221;,
+      their scripts are not loaded and no cookies are set.</p>
+      <div class="table-wrap">
+        <table class="legal__table">
+          <thead>
+            <tr><th>Who</th><th>Purpose</th><th>Where data goes</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Google — Google&nbsp;Analytics and the Google&nbsp;Ads tag</td>
+              <td>Visit statistics and attribution of enquiries coming from Google advertising</td>
+              <td>USA</td>
+            </tr>
+            <tr>
+              <td>Yandex — Yandex.Metrica</td>
+              <td>Attribution of enquiries coming from Yandex Direct advertising</td>
+              <td>Russia</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p>The legal basis is your consent, Article 6(1)(a) GDPR. Consent is asked separately for each
+      of the two systems: you may allow one and refuse the other.</p>
+      <p>Session recording (Webvisor) in Metrica is deliberately switched off: it is a substantially
+      more detailed form of processing than visit counting, and we have not asked for separate
+      consent to it.</p>
+
+      <h2>4. How to give, change or withdraw consent</h2>
+      <ul class="legal__list">
+        <li>A banner is shown on your first visit. Refusing is exactly as easy as accepting —
+        one click, with no pre-ticked boxes.</li>
+        <li>You can change your decision at any time through the <strong>Cookie settings</strong>
+        link in the footer of any page.</li>
+        <li>Withdrawing consent stops collection from the next page load: a third-party script
+        already running in an open tab cannot technically be unloaded.</li>
+        <li>Withdrawal does not make processing carried out beforehand unlawful. To have data
+        already collected deleted, write to privacy@relogid.com.</li>
+      </ul>
+      <p>You can further limit collection through your browser: by blocking third-party requests,
+      blocking cookies, or using private browsing mode.</p>
+
+      <h2>5. What happens if you refuse</h2>
+      <p>Nothing changes. The site works fully without these counters: pages open, the enquiry form
+      submits, the typeface and styling are in place — they are served from our own domain
+      and do not depend on consent.</p>
 
       <h2>6. Changes</h2>
-      <p>If we ever add analytics that uses cookies or cross-site tracking, we will update
-      this page and introduce a consent banner before a single non-essential cookie is set.</p>
+      <p>If the set of counters changes, we will update this page and ask for consent again
+      before any new counter is loaded.</p>
 
       <h2>7. Questions</h2>
       <p>Write to privacy@relogid.com. For how we handle personal data in general, see our
@@ -144,6 +163,7 @@
   <!-- Vercel Web Analytics: скрипт отдаётся с нашего домена, cookie не ставит.
        Работает только когда аналитика включена в панели проекта. -->
   <script defer src="/_vercel/insights/script.js"></script>
+  <script src="/consent.js?v=1"></script>
 
   <script>
     var y = document.getElementById('year');
