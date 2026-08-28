@@ -319,28 +319,37 @@ textarea:focus-visible {
 
 
 /* ===== Баннер согласия ===== */
+/* Компактная карточка, выезжающая снизу слева: не перекрывает страницу
+   и не мешает читать, но остаётся заметной. */
 .consent {
   position: fixed;
   z-index: 60;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  max-width: 420px;
   background: var(--navy);
   color: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(255, 255, 255, .14);
   border-top: 3px solid var(--accent);
-  box-shadow: 0 -8px 32px rgba(6, 30, 76, .28);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 12px 40px rgba(6, 30, 76, .34);
+  animation: consent-in .34s cubic-bezier(.22, .68, .36, 1) both;
+}
+@keyframes consent-in {
+  from { transform: translateY(calc(100% + 24px)); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
 }
 .consent__inner {
-  width: 100%;
-  max-width: var(--container);
-  margin: 0 auto;
-  padding: 22px 20px 24px;
+  padding: 20px 22px 22px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
+  max-height: min(74vh, 620px);
+  overflow-y: auto;
 }
-.consent__title { font-size: 18px; color: var(--white); margin: 0; }
-.consent__text { font-size: 15px; line-height: 1.55; margin: 0; max-width: 74ch; }
+.consent__title { font-size: 17px; color: var(--white); margin: 0; }
+.consent__text { font-size: 14.5px; line-height: 1.55; margin: 0; }
 .consent__link {
   font-size: 14px;
   color: rgba(255, 255, 255, .86);
@@ -370,7 +379,7 @@ textarea:focus-visible {
 .consent__group-name { display: block; font-size: 15px; font-weight: 600; color: var(--white); }
 .consent__group-note { display: block; font-size: 13.5px; color: rgba(255, 255, 255, .62); margin-top: 2px; }
 
-.consent__actions { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+
 .consent__btn {
   padding: 12px 22px;
   border: 1px solid transparent;
@@ -401,10 +410,15 @@ textarea:focus-visible {
 .consent__btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
 .consent .is-hidden { display: none !important; }
 
-@media (min-width: 720px) {
-  .consent__inner { padding: 26px 20px 28px; }
-  .consent__actions { flex-direction: row; align-items: center; justify-content: flex-end; }
-  .consent__btn--quiet { margin-right: auto; }
+.consent__actions { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }
+.consent__btn--quiet { order: 3; align-self: flex-start; padding: 4px 4px 0; }
+
+@media (min-width: 420px) {
+  .consent { left: 20px; right: auto; bottom: 20px; width: calc(100% - 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consent { animation: none; }
 }
 
 /* ===== Страница 404 ===== */
