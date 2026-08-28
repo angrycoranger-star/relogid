@@ -318,9 +318,112 @@ textarea:focus-visible {
 }
 
 
+/* ===== Блог ===== */
+.blog { padding: 48px 0 24px; }
+.blog__title { font-size: 30px; letter-spacing: -.02em; margin: 12px 0 14px; }
+.blog__lead { color: var(--text-muted); font-size: 17px; max-width: 60ch; margin-bottom: 8px; }
+
+.postlist { display: flex; flex-direction: column; margin-top: 16px; }
+.postcard { padding: 26px 0; border-top: 1px solid var(--border); }
+.postcard:last-child { border-bottom: 1px solid var(--border); }
+.postcard__date {
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--navy-400);
+  margin-bottom: 8px;
+}
+.postcard__title { font-size: 21px; line-height: 1.25; margin-bottom: 8px; }
+.postcard__title a { color: var(--navy); }
+.postcard__title a:hover { color: var(--accent-strong); }
+.postcard__excerpt { color: var(--text-muted); font-size: 16px; margin: 0; max-width: 62ch; }
+
+/* ===== Пост ===== */
+.post { padding: 32px 0 8px; }
+.post__back { font-size: 15px; color: var(--text-muted); margin-bottom: 22px; }
+.post__back a:hover { color: var(--navy); }
+.post__date {
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--navy-400);
+  margin-bottom: 10px;
+}
+.post__title { font-size: 30px; letter-spacing: -.02em; margin-bottom: 14px; }
+.post__lead {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 62ch;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+.post__body { font-size: 17px; line-height: 1.7; max-width: 68ch; }
+.post__body h2 { font-size: 22px; margin: 36px 0 12px; }
+.post__body h3 { font-size: 18px; margin: 28px 0 10px; }
+.post__body p { margin-bottom: 16px; }
+.post__body ul, .post__body ol { margin: 0 0 18px; padding-left: 22px; list-style: disc; }
+.post__body ol { list-style: decimal; }
+.post__body li { margin-bottom: 8px; }
+.post__body a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 2px; }
+.post__body blockquote {
+  margin: 0 0 18px;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  color: var(--text-muted);
+}
+.post__body code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: .92em;
+  background: var(--bg-light);
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+.post__body pre {
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  overflow-x: auto;
+  margin-bottom: 18px;
+}
+.post__body pre code { background: none; padding: 0; }
+.post__body img { max-width: 100%; height: auto; border-radius: var(--radius); }
+.post__body table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 15px; }
+.post__body th, .post__body td { padding: 10px 12px; border: 1px solid var(--border); text-align: left; }
+.post__body th { background: var(--bg-light); color: var(--navy); }
+
+/* ===== Форма вопроса под постом ===== */
+.ask { padding: 8px 0 64px; }
+.ask__title { font-size: 22px; margin-bottom: 10px; }
+.ask__lead { color: var(--text-muted); margin-bottom: 22px; max-width: 56ch; }
+.ask__form {
+  display: grid;
+  gap: 16px;
+  padding: 26px;
+  background: var(--bg-light);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.ask__form .field__label { color: var(--navy); }
+.ask__form input, .ask__form textarea { border-color: var(--border); }
+.ask__form .form__note { color: var(--text-muted); text-align: left; }
+.ask__form .form__note.is-error { color: #A3352A; }
+.ask__form .form__note.is-success { color: var(--accent-strong); }
+.ask__form .btn { justify-self: start; }
+
+@media (min-width: 640px) {
+  .blog { padding: 64px 0 24px; }
+  .blog__title { font-size: 38px; }
+  .post__title { font-size: 40px; }
+  .postcard__title { font-size: 24px; }
+  .ask__form { grid-template-columns: 1fr 1fr; }
+  .ask__form .field--full, .ask__form .btn, .ask__form .form__note { grid-column: 1 / -1; }
+}
+
 /* ===== Баннер согласия ===== */
-/* Компактная карточка, выезжающая снизу слева: не перекрывает страницу
-   и не мешает читать, но остаётся заметной. */
+/* Светлая карточка того же вида, что карточки услуг: выезжает снизу слева,
+   не перекрывает страницу и не мешает читать. */
 .consent {
   position: fixed;
   z-index: 60;
@@ -328,12 +431,11 @@ textarea:focus-visible {
   right: 16px;
   bottom: 16px;
   max-width: 420px;
-  background: var(--navy);
-  color: rgba(255, 255, 255, .86);
-  border: 1px solid rgba(255, 255, 255, .14);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius-lg);
-  box-shadow: 0 12px 40px rgba(6, 30, 76, .34);
+  background: var(--white);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(6, 30, 76, .06), 0 18px 44px rgba(6, 30, 76, .14);
   animation: consent-in .34s cubic-bezier(.22, .68, .36, 1) both;
 }
 @keyframes consent-in {
@@ -348,16 +450,16 @@ textarea:focus-visible {
   max-height: min(74vh, 620px);
   overflow-y: auto;
 }
-.consent__title { font-size: 17px; color: var(--white); margin: 0; }
-.consent__text { font-size: 14.5px; line-height: 1.55; margin: 0; }
+.consent__title { font-size: 18px; color: var(--navy); margin: 0; }
+.consent__text { font-size: 15px; line-height: 1.6; margin: 0; color: var(--text-muted); }
 .consent__link {
   font-size: 14px;
-  color: rgba(255, 255, 255, .86);
+  color: var(--accent-strong);
   text-decoration: underline;
   text-underline-offset: 3px;
   align-self: flex-start;
 }
-.consent__link:hover { color: var(--white); }
+.consent__link:hover { color: var(--navy); }
 
 .consent__details {
   display: flex;
@@ -365,9 +467,9 @@ textarea:focus-visible {
   gap: 14px;
   padding: 16px 0 4px;
   margin-top: 4px;
-  border-top: 1px solid rgba(255, 255, 255, .16);
+  border-top: 1px solid var(--border);
 }
-.consent__necessary { font-size: 14px; color: rgba(255, 255, 255, .62); margin: 0; }
+.consent__necessary { font-size: 13.5px; color: var(--text-muted); margin: 0; }
 .consent__group {
   display: grid;
   grid-template-columns: 18px 1fr;
@@ -375,9 +477,9 @@ textarea:focus-visible {
   align-items: start;
   cursor: pointer;
 }
-.consent__box { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent); cursor: pointer; }
-.consent__group-name { display: block; font-size: 15px; font-weight: 600; color: var(--white); }
-.consent__group-note { display: block; font-size: 13.5px; color: rgba(255, 255, 255, .62); margin-top: 2px; }
+.consent__box { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--accent-strong); cursor: pointer; }
+.consent__group-name { display: block; font-size: 15px; font-weight: 700; color: var(--navy); }
+.consent__group-note { display: block; font-size: 13.5px; color: var(--text-muted); margin-top: 2px; }
 
 
 .consent__btn {
@@ -393,21 +495,21 @@ textarea:focus-visible {
 .consent__btn--primary { background: var(--accent-strong); color: var(--white); }
 .consent__btn--primary:hover { background: var(--accent-hover); }
 .consent__btn--ghost {
-  background: transparent;
-  color: var(--white);
-  border-color: rgba(255, 255, 255, .38);
+  background: var(--white);
+  color: var(--navy);
+  border-color: var(--border);
 }
-.consent__btn--ghost:hover { border-color: var(--white); }
+.consent__btn--ghost:hover { border-color: var(--navy-400); }
 .consent__btn--quiet {
   background: transparent;
-  color: rgba(255, 255, 255, .78);
+  color: var(--text-muted);
   border-color: transparent;
   text-decoration: underline;
   text-underline-offset: 3px;
   padding: 12px 4px;
 }
-.consent__btn--quiet:hover { color: var(--white); }
-.consent__btn:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
+.consent__btn--quiet:hover { color: var(--navy); }
+.consent__btn:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 2px; }
 .consent .is-hidden { display: none !important; }
 
 .consent__actions { display: flex; flex-direction: column; gap: 9px; margin-top: 8px; }

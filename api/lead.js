@@ -4,6 +4,10 @@
 //   TELEGRAM_CHAT_ID   — id чата или группы, куда падают заявки
 // В репозитории их быть не должно.
 
+const telegram = require('./_lib/telegram');
+const { createLimiter } = require('./_lib/ratelimit');
+const { clientIp } = require('./_lib/http');
+
 const LIMITS = {
   company: 200,
   contactName: 200,
@@ -15,49 +19,11 @@ const LIMITS = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Ограничение частоты. Состояние живёт в памяти инстанса функции, а инстансов
-// у serverless может быть несколько и они периодически пересоздаются, — значит
-// это не строгая гарантия, а заслон от простого флуда с одного адреса.
-// Жёсткий лимит настраивается на уровне Vercel Firewall, а не здесь.
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 5;
-const hits = new Map();
-
-function clientIp(req) {
-  const forwarded = req.headers && req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded) return forwarded.split(',')[0].trim();
-  if (Array.isArray(forwarded) && forwarded.length) return String(forwarded[0]).trim();
-  return (req.socket && req.socket.remoteAddress) || 'unknown';
-}
-
-function rateLimited(ip, now = Date.now()) {
-  for (const [key, entry] of hits) {
-    if (entry.resetAt <= now) hits.delete(key);
-  }
-
-  const entry = hits.get(ip);
-  if (!entry || entry.resetAt <= now) {
-    hits.set(ip, { count: 1, resetAt: now + WINDOW_MS });
-    return { limited: false };
-  }
-
-  entry.count += 1;
-  if (entry.count > MAX_PER_WINDOW) {
-    return { limited: true, retryAfter: Math.ceil((entry.resetAt - now) / 1000) };
-  }
-  return { limited: false };
-}
+const limiter = createLimiter({ windowMs: 10 * 60 * 1000, max: 5 });
 
 function str(value, max) {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, max);
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
 }
 
 function validate(body) {
@@ -90,66 +56,35 @@ function validate(body) {
 }
 
 function buildMessage(lead) {
-  const when = new Date().toLocaleString('ru-RU', {
-    timeZone: 'Asia/Nicosia',
-    dateStyle: 'short',
-    timeStyle: 'short'
-  });
+  const when = telegram.nicosiaTime();
 
   const lines = [];
 
   if (lead.type === 'company') {
     lines.push('<b>Новая заявка — компания</b>');
     lines.push('');
-    lines.push(`Компания: ${escapeHtml(lead.company)}`);
-    lines.push(`Контактное лицо: ${escapeHtml(lead.contactName)}`);
+    lines.push(`Компания: ${telegram.escapeHtml(lead.company)}`);
+    lines.push(`Контактное лицо: ${telegram.escapeHtml(lead.contactName)}`);
     lines.push(`Сотрудников к релокации: ${lead.employees}`);
   } else {
     lines.push('<b>Новая заявка — частное лицо</b>');
     lines.push('');
-    lines.push(`Имя: ${escapeHtml(lead.name)}`);
+    lines.push(`Имя: ${telegram.escapeHtml(lead.name)}`);
     lines.push(`Кто едет: ${lead.who === 'family' ? 'с семьёй' : 'только заявитель'}`);
   }
 
-  lines.push(`Email: ${escapeHtml(lead.email)}`);
-  lines.push(`Телефон: ${escapeHtml(lead.phone)}`);
+  lines.push(`Email: ${telegram.escapeHtml(lead.email)}`);
+  lines.push(`Телефон: ${telegram.escapeHtml(lead.phone)}`);
 
   if (lead.comment) {
     lines.push('');
-    lines.push(`Комментарий: ${escapeHtml(lead.comment)}`);
+    lines.push(`Комментарий: ${telegram.escapeHtml(lead.comment)}`);
   }
 
   lines.push('');
-  lines.push(`<i>${escapeHtml(when)} · relogid.com</i>`);
+  lines.push(`<i>${telegram.escapeHtml(when)} · relogid.com</i>`);
 
   return lines.join('\n');
-}
-
-async function sendToTelegram(text, token, chatId) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-
-  try {
-    const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text,
-        parse_mode: 'HTML',
-        disable_web_page_preview: true
-      }),
-      signal: controller.signal
-    });
-
-    const payload = await response.json().catch(() => ({}));
-    if (!response.ok || !payload.ok) {
-      // description приходит от Telegram и полезен в логах Vercel
-      throw new Error(`telegram ${response.status}: ${payload.description || 'unknown error'}`);
-    }
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
 module.exports = async (req, res) => {
@@ -166,7 +101,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true });
   }
 
-  const { limited, retryAfter } = rateLimited(clientIp(req));
+  const { limited, retryAfter } = limiter.check(clientIp(req));
   if (limited) {
     res.setHeader('Retry-After', String(retryAfter));
     return res.status(429).json({
@@ -178,16 +113,13 @@ module.exports = async (req, res) => {
   const { lead, error } = validate(body);
   if (error) return res.status(400).json({ ok: false, error });
 
-  const token = process.env.TELEGRAM_BOT_TOKEN;
-  const chatId = process.env.TELEGRAM_CHAT_ID;
-
-  if (!token || !chatId) {
+  if (!telegram.configured()) {
     console.error('TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы');
     return res.status(500).json({ ok: false, error: 'Форма временно недоступна.' });
   }
 
   try {
-    await sendToTelegram(buildMessage(lead), token, chatId);
+    await telegram.send(buildMessage(lead));
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Не удалось отправить заявку:', err.message);
@@ -203,4 +135,4 @@ function safeParse(raw) {
   }
 }
 
-module.exports.__test = { validate, buildMessage, escapeHtml, rateLimited, clientIp, hits, MAX_PER_WINDOW };
+module.exports.__test = { validate, buildMessage, hits: limiter.hits, MAX_PER_WINDOW: limiter.max };

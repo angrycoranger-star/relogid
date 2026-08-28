@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Панель — Relogid</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#061E4C">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=2">
+  <link rel="stylesheet" href="/admin.css?v=1">
+</head>
+<body class="admin">
+
+  <header class="admin__bar">
+    <div class="admin__bar-inner">
+      <span class="admin__brand">Relogid<span class="admin__brand-dot">.</span> панель</span>
+      <nav class="admin__tabs" id="tabs" hidden>
+        <button type="button" class="admin__tab is-active" data-view="posts">Посты</button>
+        <button type="button" class="admin__tab" data-view="questions">
+          Вопросы <span class="admin__badge" id="new-count" hidden>0</span>
+        </button>
+      </nav>
+      <button type="button" class="admin__logout" id="logout" hidden>Выйти</button>
+    </div>
+  </header>
+
+  <main class="admin__main" id="main">
+    <p class="admin__loading" id="loading">Загружаем…</p>
+  </main>
+
+  <!-- Вход -->
+  <template id="tpl-login">
+    <section class="admin__login">
+      <h1>Вход в панель</h1>
+      <p class="admin__hint">Доступ только для администратора сайта.</p>
+      <form id="login-form">
+        <label class="field">
+          <span class="field__label">Пароль</span>
+          <input type="password" name="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn btn--primary" type="submit">Войти</button>
+        <p class="admin__note" id="login-note" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </template>
+
+  <!-- Список постов -->
+  <template id="tpl-posts">
+    <section>
+      <div class="admin__head">
+        <h1>Посты</h1>
+        <button class="btn btn--primary btn--sm" id="new-post">Новый пост</button>
+      </div>
+      <div class="admin__list" id="post-list"></div>
+    </section>
+  </template>
+
+  <!-- Редактор -->
+  <template id="tpl-editor">
+    <section>
+      <p class="admin__back"><button type="button" class="admin__linkbtn" id="back">← К списку</button></p>
+      <h1 id="editor-title">Новый пост</h1>
+      <form id="post-form" class="admin__form">
+        <label class="field">
+          <span class="field__label">Заголовок</span>
+          <input type="text" name="title" required maxlength="200">
+        </label>
+        <label class="field">
+          <span class="field__label">Адрес (оставьте пустым — сделаем из заголовка)</span>
+          <input type="text" name="slug" maxlength="120" placeholder="pereezd-na-kipr">
+        </label>
+        <label class="field field--full">
+          <span class="field__label">Краткое описание — показывается в списке и в поиске</span>
+          <textarea name="excerpt" rows="2" maxlength="400"></textarea>
+        </label>
+        <label class="field field--full">
+          <span class="field__label">Текст поста (Markdown)</span>
+          <textarea name="body_md" rows="20" required class="admin__editor"></textarea>
+        </label>
+        <div class="admin__actions">
+          <label class="admin__status">
+            <input type="checkbox" name="published"> Опубликован
+          </label>
+          <span class="admin__spacer"></span>
+          <button type="button" class="btn btn--ghost btn--sm" id="delete" hidden>Удалить</button>
+          <button type="submit" class="btn btn--primary btn--sm">Сохранить</button>
+        </div>
+        <p class="admin__note" id="editor-note" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </template>
+
+  <!-- Вопросы -->
+  <template id="tpl-questions">
+    <section>
+      <div class="admin__head">
+        <h1>Вопросы</h1>
+        <div class="admin__filters" id="filters">
+          <button type="button" class="admin__chip is-active" data-status="new">Новые</button>
+          <button type="button" class="admin__chip" data-status="answered">Отвеченные</button>
+          <button type="button" class="admin__chip" data-status="archived">В архиве</button>
+        </div>
+      </div>
+      <p class="admin__hint">Вопросы на сайте не публикуются. Отвечайте на почту,
+        затем отмечайте как отвеченные.</p>
+      <div class="admin__list" id="question-list"></div>
+    </section>
+  </template>
+
+  <script src="/admin.js?v=1"></script>
+</body>
+</html>
