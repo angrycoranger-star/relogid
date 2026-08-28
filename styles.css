@@ -318,6 +318,29 @@ textarea:focus-visible {
 }
 
 
+/* ===== Страница 404 ===== */
+.notfound { padding: 64px 0 72px; }
+.notfound__code {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  color: var(--accent-strong);
+  margin-bottom: 12px;
+}
+.notfound__title { font-size: 30px; letter-spacing: -.01em; margin-bottom: 14px; }
+.notfound__text { color: var(--text-muted); font-size: 17px; max-width: 520px; margin-bottom: 28px; }
+.notfound__actions { display: flex; flex-direction: column; gap: 12px; margin-bottom: 40px; }
+.notfound__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+  font-size: 15px;
+}
+.notfound__links a { color: var(--text-muted); text-decoration: underline; text-underline-offset: 3px; }
+.notfound__links a:hover { color: var(--navy); }
+
 /* ===== Переключатель языка ===== */
 .lang-switch {
   display: inline-flex;
@@ -455,6 +478,9 @@ textarea:focus-visible {
   .btn--wide { width: auto; min-width: 320px; }
   .form > .btn--wide { display: flex; margin: 0 auto; }
   .legal { padding: 40px 0 72px; }
+  .notfound { padding: 96px 0 104px; }
+  .notfound__title { font-size: 38px; }
+  .notfound__actions { flex-direction: row; }
   .legal__title { font-size: 34px; }
   .legal h2 { font-size: 21px; margin-top: 44px; }
   .footer__inner { grid-template-columns: 1fr auto; align-items: start; }

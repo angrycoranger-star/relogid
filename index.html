@@ -26,6 +26,37 @@
 
   <link rel="preload" href="assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Relogid",
+    "legalName": "Relogid CY Limited",
+    "url": "https://relogid.com/",
+    "logo": "https://relogid.com/assets/logo.svg",
+    "image": "https://relogid.com/assets/og.png",
+    "email": "hello@relogid.com",
+    "description": "Сопровождение релокации на Кипр для компаний и частных лиц: маршрут, документы, жильё и банковский счёт.",
+    "identifier": "HE 496802",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Spyrou Kyprianou, 18",
+      "addressLocality": "Mazotos",
+      "addressRegion": "Larnaca",
+      "postalCode": "7577",
+      "addressCountry": "CY"
+    },
+    "areaServed": { "@type": "Country", "name": "Cyprus" },
+    "availableLanguage": ["ru", "en"],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "sales",
+      "email": "hello@relogid.com",
+      "availableLanguage": ["ru", "en"]
+    }
+  }
+  </script>
 </head>
 <body>
 
@@ -339,6 +370,9 @@
     </div>
   </footer>
 
+  <!-- Vercel Web Analytics: скрипт отдаётся с нашего домена, cookie не ставит.
+       Работает только когда аналитика включена в панели проекта. -->
+  <script defer src="/_vercel/insights/script.js"></script>
   <script src="script.js?v=2"></script>
 </body>
 </html>

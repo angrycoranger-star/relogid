@@ -15,6 +15,39 @@ const LIMITS = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Ограничение частоты. Состояние живёт в памяти инстанса функции, а инстансов
+// у serverless может быть несколько и они периодически пересоздаются, — значит
+// это не строгая гарантия, а заслон от простого флуда с одного адреса.
+// Жёсткий лимит настраивается на уровне Vercel Firewall, а не здесь.
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const hits = new Map();
+
+function clientIp(req) {
+  const forwarded = req.headers && req.headers['x-forwarded-for'];
+  if (typeof forwarded === 'string' && forwarded) return forwarded.split(',')[0].trim();
+  if (Array.isArray(forwarded) && forwarded.length) return String(forwarded[0]).trim();
+  return (req.socket && req.socket.remoteAddress) || 'unknown';
+}
+
+function rateLimited(ip, now = Date.now()) {
+  for (const [key, entry] of hits) {
+    if (entry.resetAt <= now) hits.delete(key);
+  }
+
+  const entry = hits.get(ip);
+  if (!entry || entry.resetAt <= now) {
+    hits.set(ip, { count: 1, resetAt: now + WINDOW_MS });
+    return { limited: false };
+  }
+
+  entry.count += 1;
+  if (entry.count > MAX_PER_WINDOW) {
+    return { limited: true, retryAfter: Math.ceil((entry.resetAt - now) / 1000) };
+  }
+  return { limited: false };
+}
+
 function str(value, max) {
   if (typeof value !== 'string') return '';
   return value.trim().slice(0, max);
@@ -133,6 +166,15 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true });
   }
 
+  const { limited, retryAfter } = rateLimited(clientIp(req));
+  if (limited) {
+    res.setHeader('Retry-After', String(retryAfter));
+    return res.status(429).json({
+      ok: false,
+      error: 'Слишком много заявок подряд. Попробуйте позже или напишите на hello@relogid.com.'
+    });
+  }
+
   const { lead, error } = validate(body);
   if (error) return res.status(400).json({ ok: false, error });
 
@@ -161,4 +203,4 @@ function safeParse(raw) {
   }
 }
 
-module.exports.__test = { validate, buildMessage, escapeHtml };
+module.exports.__test = { validate, buildMessage, escapeHtml, rateLimited, clientIp, hits, MAX_PER_WINDOW };

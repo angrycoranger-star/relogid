@@ -66,24 +66,37 @@
       localStorage, sessionStorage and tracking pixels.</p>
 
       <h2>2. Which cookies this website uses</h2>
-      <p>None. We set no cookies of our own and we do not embed Google Analytics,
-      Meta Pixel or any other web analytics tool. We do not use localStorage
-      or sessionStorage. We do not build visitor profiles and we do not share data
-      with advertising networks.</p>
+      <p>None. We set no cookies of our own and we do not use localStorage or
+      sessionStorage. We do not embed Google Analytics, Yandex.Metrica, Meta Pixel
+      or any other tool that follows a visitor across websites. We do not build visitor
+      profiles and we do not share data with advertising networks.</p>
+
+      <h2>3. Cookieless visit statistics</h2>
+      <p>We do need to know how many people reach the site and where from, so we use
+      a cookieless visit counter — Vercel Web Analytics. It records only aggregate
+      information about a visit: the page opened, the referring source, country
+      and device type.</p>
+      <p>Your device is not marked in the process: nothing is written to your browser,
+      and the counter cannot link two of your visits together or recognise you on another
+      website. The statistics script is served from our own domain, not from a third-party
+      server.</p>
+      <p>This is why there is no consent banner: consent is required by law for storing
+      data on your device and for tracking, and neither happens here. The legal basis
+      is legitimate interest, Article 6(1)(f) GDPR.</p>
       <p>The enquiry form works without cookies: your data is sent directly when you press
       the submit button and nothing is stored in your browser.</p>
 
-      <h2>3. What does happen when you open the site</h2>
-      <p>One thing worth stating plainly, even though it is not technically a cookie.</p>
+      <h2>4. What else happens when you open the site</h2>
+      <p>One more thing worth stating plainly, even though it is not technically a cookie.</p>
       <p><strong>Server logs.</strong> Our hosting provider, Vercel, records technical
       request data: IP address, browser type, page requested, date and time. Without this
       the site cannot operate or defend itself against attacks. The legal basis is
       legitimate interest, Article 6(1)(f) GDPR.</p>
-      <p>Nothing else happens. The site typeface is hosted on our own domain, and there are
-      no external CDNs, widgets or social buttons on the pages — so opening the site makes
-      no request to any third-party server.</p>
+      <p>Nothing else happens. The site typeface and the statistics script are hosted
+      on our own domain, and there are no external CDNs, widgets or social buttons on the
+      pages — so opening the site makes no request to any third-party server.</p>
 
-      <h2>4. How to limit data collection on your side</h2>
+      <h2>5. How to limit data collection on your side</h2>
       <p>Since we set no cookies, there is no consent to withdraw. If you want to further
       limit data exchange with external services, this is done through browser settings
       or extensions:</p>
@@ -95,11 +108,11 @@
       <p>Blockers will change nothing on our site — there is nothing to block:
       our pages make no third-party requests.</p>
 
-      <h2>5. Changes</h2>
-      <p>If we ever add analytics, we will update this page and introduce a consent banner
-      before any non-essential cookies are set.</p>
+      <h2>6. Changes</h2>
+      <p>If we ever add analytics that uses cookies or cross-site tracking, we will update
+      this page and introduce a consent banner before a single non-essential cookie is set.</p>
 
-      <h2>6. Questions</h2>
+      <h2>7. Questions</h2>
       <p>Write to privacy@relogid.com. For how we handle personal data in general, see our
       <a href="/en/privacy">Privacy Policy</a>.</p>
 
@@ -127,6 +140,10 @@
       <span>&copy; <span id="year">2026</span> Relogid</span>
     </div>
   </footer>
+
+  <!-- Vercel Web Analytics: скрипт отдаётся с нашего домена, cookie не ставит.
+       Работает только когда аналитика включена в панели проекта. -->
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <script>
     var y = document.getElementById('year');

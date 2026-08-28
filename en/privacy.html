@@ -89,8 +89,10 @@
       <p><strong>Technical data.</strong> Our hosting provider automatically records server
       log data: IP address, browser type, date and time of the request. These records are
       necessary to operate and secure the website.</p>
-      <p>We do not use analytics tools, advertising pixels or visitor profiling. See our
-      <a href="/en/cookies">Cookie Policy</a> for details.</p>
+      <p><strong>Visit data.</strong> We keep an anonymous count of visits: how many people
+      opened a page, which source they came from, which country and device type. Individual
+      visitors are not identified, no cookies are set, no profiles are built and no advertising
+      is targeted. See our <a href="/en/cookies">Cookie Policy</a> for details.</p>
 
       <h2>3. Purposes and legal bases</h2>
       <div class="table-wrap">
@@ -109,6 +111,12 @@
               <td>Handling correspondence about your enquiry</td>
               <td>Contact details, content of correspondence</td>
               <td>Articles 6(1)(b) and 6(1)(f) GDPR — legitimate interest in handling enquiries</td>
+            </tr>
+            <tr>
+              <td>Anonymous website traffic statistics</td>
+              <td>Visit data with no visitor identification</td>
+              <td>Article 6(1)(f) GDPR — legitimate interest in understanding
+              whether the site is useful</td>
             </tr>
             <tr>
               <td>Website operation, security and spam prevention</td>
@@ -130,16 +138,17 @@
       <p>We do not sell your data and do not share it with third parties for their own purposes.
       Your data is processed by our service providers:</p>
       <ul class="legal__list">
-        <li><strong>Vercel Inc.</strong> (USA) — website hosting and processing of submitted
-        forms, acting as our processor.</li>
+        <li><strong>Vercel Inc.</strong> (USA) — website hosting, processing of submitted
+        forms and anonymous traffic statistics, acting as our processor.</li>
         <li><strong>Telegram Messenger</strong> — we receive notifications of new enquiries
         through this service, so the content of your enquiry is transmitted to it.</li>
         <li><strong>Microsoft Ireland Operations Ltd</strong> — corporate email on the
         relogid.com domain, where correspondence is conducted by email.</li>
       </ul>
-      <p>There are no third-party fonts, analytics tools or widgets on the site: every page
-      resource is served from our own domain, so simply browsing the site does not disclose
-      your IP address to any third-party service.</p>
+      <p>There are no third-party fonts, counters or widgets on the site: every page
+      resource, including the statistics script, is served from our own domain, so simply
+      browsing the site does not disclose your IP address to any third-party service
+      directly from your browser.</p>
       <p>Data may be disclosed to public authorities where required by law.</p>
 
       <h2>5. Transfers outside the EEA</h2>
@@ -228,6 +237,10 @@
       <span>&copy; <span id="year">2026</span> Relogid</span>
     </div>
   </footer>
+
+  <!-- Vercel Web Analytics: скрипт отдаётся с нашего домена, cookie не ставит.
+       Работает только когда аналитика включена в панели проекта. -->
+  <script defer src="/_vercel/insights/script.js"></script>
 
   <script>
     var y = document.getElementById('year');

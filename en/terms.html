@@ -145,6 +145,10 @@
     </div>
   </footer>
 
+  <!-- Vercel Web Analytics: скрипт отдаётся с нашего домена, cookie не ставит.
+       Работает только когда аналитика включена в панели проекта. -->
+  <script defer src="/_vercel/insights/script.js"></script>
+
   <script>
     var y = document.getElementById('year');
     if (y) y.textContent = String(new Date().getFullYear());
