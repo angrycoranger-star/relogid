@@ -8,6 +8,7 @@ const STATIC = [
   { loc: '/privacy', changefreq: 'yearly', priority: '0.4' },
   { loc: '/terms', changefreq: 'yearly', priority: '0.4' },
   { loc: '/cookies', changefreq: 'yearly', priority: '0.3' },
+  { loc: '/en', changefreq: 'monthly', priority: '0.9' },
   { loc: '/en/contacts', changefreq: 'monthly', priority: '0.5' },
   { loc: '/en/privacy', changefreq: 'yearly', priority: '0.4' },
   { loc: '/en/terms', changefreq: 'yearly', priority: '0.4' },

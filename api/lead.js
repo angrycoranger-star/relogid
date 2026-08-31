@@ -19,6 +19,39 @@ const LIMITS = {
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Заявка приходит с русской или с английской версии лендинга. Отвечаем
+// на языке страницы, чтобы посетитель не получил ответ на чужом языке.
+const MESSAGES = {
+  ru: {
+    badRequest: 'Некорректный запрос.',
+    email: 'Укажите корректный email.',
+    phone: 'Укажите телефон.',
+    company: 'Укажите название компании.',
+    contactName: 'Укажите контактное лицо.',
+    employees: 'Укажите количество сотрудников.',
+    name: 'Укажите имя.',
+    tooMany: 'Слишком много заявок подряд. Попробуйте позже или напишите на hello@relogid.com.',
+    unavailable: 'Форма временно недоступна.',
+    failed: 'Не удалось отправить заявку.'
+  },
+  en: {
+    badRequest: 'Malformed request.',
+    email: 'Please enter a valid email address.',
+    phone: 'Please enter a phone number.',
+    company: 'Please enter the company name.',
+    contactName: 'Please enter a contact person.',
+    employees: 'Please enter the number of employees.',
+    name: 'Please enter your name.',
+    tooMany: 'Too many enquiries in a row. Try again later or write to hello@relogid.com.',
+    unavailable: 'The form is temporarily unavailable.',
+    failed: 'The enquiry could not be sent.'
+  }
+};
+
+function langOf(body) {
+  return body && body.lang === 'en' ? 'en' : 'ru';
+}
+
 const limiter = createLimiter({ windowMs: 10 * 60 * 1000, max: 5 });
 
 function str(value, max) {
@@ -27,32 +60,34 @@ function str(value, max) {
 }
 
 function validate(body) {
+  const lang = langOf(body);
+  const m = MESSAGES[lang];
   const type = body.type === 'person' ? 'person' : 'company';
   const email = str(body.email, LIMITS.email);
   const phone = str(body.phone, LIMITS.phone);
   const comment = str(body.comment, LIMITS.comment);
 
-  if (!EMAIL_RE.test(email)) return { error: 'Укажите корректный email.' };
-  if (phone.length < 5) return { error: 'Укажите телефон.' };
+  if (!EMAIL_RE.test(email)) return { error: m.email };
+  if (phone.length < 5) return { error: m.phone };
 
   if (type === 'company') {
     const company = str(body.company, LIMITS.company);
     const contactName = str(body.contactName, LIMITS.contactName);
     const employees = Number.parseInt(body.employees, 10);
 
-    if (!company) return { error: 'Укажите название компании.' };
-    if (!contactName) return { error: 'Укажите контактное лицо.' };
+    if (!company) return { error: m.company };
+    if (!contactName) return { error: m.contactName };
     if (!Number.isFinite(employees) || employees < 1 || employees > 100000) {
-      return { error: 'Укажите количество сотрудников.' };
+      return { error: m.employees };
     }
-    return { lead: { type, company, contactName, email, phone, employees, comment } };
+    return { lead: { type, lang, company, contactName, email, phone, employees, comment } };
   }
 
   const name = str(body.name, LIMITS.name);
   const who = body.who === 'family' ? 'family' : 'alone';
-  if (!name) return { error: 'Укажите имя.' };
+  if (!name) return { error: m.name };
 
-  return { lead: { type, name, email, phone, who, comment } };
+  return { lead: { type, lang, name, email, phone, who, comment } };
 }
 
 function buildMessage(lead) {
@@ -81,6 +116,11 @@ function buildMessage(lead) {
     lines.push(`Комментарий: ${telegram.escapeHtml(lead.comment)}`);
   }
 
+  if (lead.lang === 'en') {
+    lines.push('');
+    lines.push('Язык заявки: English — отвечать по-английски.');
+  }
+
   lines.push('');
   lines.push(`<i>${telegram.escapeHtml(when)} · relogid.com</i>`);
 
@@ -94,7 +134,9 @@ module.exports = async (req, res) => {
   }
 
   const body = typeof req.body === 'string' ? safeParse(req.body) : (req.body || {});
-  if (!body) return res.status(400).json({ ok: false, error: 'Некорректный запрос.' });
+  if (!body) return res.status(400).json({ ok: false, error: MESSAGES.ru.badRequest });
+
+  const m = MESSAGES[langOf(body)];
 
   // Honeypot: поле скрыто от людей, его заполняют только боты.
   if (str(body.website, 100)) {
@@ -106,7 +148,7 @@ module.exports = async (req, res) => {
     res.setHeader('Retry-After', String(retryAfter));
     return res.status(429).json({
       ok: false,
-      error: 'Слишком много заявок подряд. Попробуйте позже или напишите на hello@relogid.com.'
+      error: m.tooMany
     });
   }
 
@@ -115,7 +157,7 @@ module.exports = async (req, res) => {
 
   if (!telegram.configured()) {
     console.error('TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы');
-    return res.status(500).json({ ok: false, error: 'Форма временно недоступна.' });
+    return res.status(500).json({ ok: false, error: m.unavailable });
   }
 
   try {
@@ -123,7 +165,7 @@ module.exports = async (req, res) => {
     return res.status(200).json({ ok: true });
   } catch (err) {
     console.error('Не удалось отправить заявку:', err.message);
-    return res.status(502).json({ ok: false, error: 'Не удалось отправить заявку.' });
+    return res.status(502).json({ ok: false, error: m.failed });
   }
 };
 

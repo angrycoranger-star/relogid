@@ -1,6 +1,31 @@
 (function () {
   'use strict';
 
+  /* ---------- Язык страницы ----------
+     Английская версия лежит на /en и открывается только по переключателю
+     в шапке: автоматического перенаправления по языку браузера нет,
+     посетитель сам выбирает язык. Тексты берём из таблицы по lang. */
+  var LANG = (document.documentElement.lang || 'ru').slice(0, 2) === 'en' ? 'en' : 'ru';
+
+  var TEXT = {
+    ru: {
+      sending: 'Отправляем…',
+      invalid: 'Заполните обязательные поля, чтобы мы могли ответить.',
+      success: 'Заявка принята. Свяжемся с вами и пришлём Case Map.',
+      failed: 'Не удалось отправить заявку.',
+      fallback: ' Напишите нам на hello@relogid.com — ответим тем же составом.'
+    },
+    en: {
+      sending: 'Sending…',
+      invalid: 'Please fill in the required fields so we can reply.',
+      success: 'Enquiry received. We will get in touch and send your Case Map.',
+      failed: 'The enquiry could not be sent.',
+      fallback: ' Write to hello@relogid.com — we will reply with the same information.'
+    }
+  };
+
+  var t = TEXT[LANG];
+
   /* ---------- Переключатель сегментов: компании / частные лица ---------- */
   var segmentButtons = document.querySelectorAll('[data-segment]');
   var panels = {
@@ -87,7 +112,7 @@
     sending = state;
     if (!submitButton) return;
     submitButton.disabled = state;
-    submitButton.textContent = state ? 'Отправляем…' : submitLabel;
+    submitButton.textContent = state ? t.sending : submitLabel;
   }
 
   if (form) {
@@ -102,7 +127,7 @@
         var firstInvalid = form.querySelector(':invalid');
         if (firstInvalid) firstInvalid.focus();
         if (note) {
-          note.textContent = 'Заполните обязательные поля, чтобы мы могли ответить.';
+          note.textContent = t.invalid;
           note.className = 'form__note is-error';
         }
         return;
@@ -112,6 +137,7 @@
       new FormData(form).forEach(function (value, key) {
         data[key] = typeof value === 'string' ? value.trim() : value;
       });
+      data.lang = LANG;   // чтобы ответ и уведомление были на языке заявки
 
       var currentType = data.type;
       setSending(true);
@@ -130,7 +156,7 @@
         var payload = await response.json().catch(function () { return {}; });
 
         if (!response.ok || !payload.ok) {
-          throw new Error(payload.error || 'Не удалось отправить заявку.');
+          throw new Error(payload.error || t.failed);
         }
 
         form.reset();
@@ -140,12 +166,12 @@
         });
 
         if (note) {
-          note.textContent = 'Заявка принята. Свяжемся с вами и пришлём Case Map.';
+          note.textContent = t.success;
           note.className = 'form__note is-success';
         }
       } catch (err) {
         if (note) {
-          note.textContent = err.message + ' Напишите нам на hello@relogid.com — ответим тем же составом.';
+          note.textContent = err.message + t.fallback;
           note.className = 'form__note is-error';
         }
       } finally {
