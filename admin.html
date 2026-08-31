@@ -9,7 +9,7 @@
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=2">
-  <link rel="stylesheet" href="/admin.css?v=1">
+  <link rel="stylesheet" href="/admin.css?v=2">
 </head>
 <body class="admin">
 
@@ -48,13 +48,31 @@
 
   <!-- Настройка базы -->
   <template id="tpl-setup">
-    <section class="admin__login">
-      <h1>Осталось создать таблицы</h1>
+    <section class="admin__login admin__login--wide">
+      <h1 id="setup-title">Осталось создать таблицы</h1>
       <p class="admin__hint" id="setup-status"></p>
-      <p class="admin__hint">Кнопка создаст две таблицы — для постов и для вопросов.
-        Нажимать можно сколько угодно раз: если таблицы уже есть, ничего не изменится
-        и данные не пострадают.</p>
-      <button class="btn btn--primary" id="setup-run" type="button">Создать таблицы</button>
+
+      <p class="admin__hint" id="setup-hint">Кнопка создаст две таблицы — для постов
+        и для вопросов. Нажимать можно сколько угодно раз: если таблицы уже есть,
+        ничего не изменится и данные не пострадают.</p>
+
+      <ol class="admin__steps" id="setup-steps" hidden>
+        <li>В Vercel откройте проект → вкладка <b>Storage</b> → <b>Create Database</b>
+          → <b>Postgres</b>. Регион выберите европейский, например Frankfurt.</li>
+        <li>В мастере создания отметьте проект <b>relogid</b>, чтобы база к нему
+          подключилась. Vercel сам добавит переменные подключения.</li>
+        <li>Проверьте: <b>Settings → Environment Variables</b>, там должна появиться
+          <code>POSTGRES_URL</code> или <code>DATABASE_URL</code> для Production,
+          Preview и Development.</li>
+        <li>Откройте <b>Deployments</b> и нажмите <b>Redeploy</b> у последнего
+          деплоя: переменные окружения подхватываются только новой сборкой.</li>
+        <li>Вернитесь сюда и нажмите «Проверить снова».</li>
+      </ol>
+
+      <div class="admin__setup-actions">
+        <button class="btn btn--primary" id="setup-run" type="button">Создать таблицы</button>
+        <button class="btn btn--ghost" id="setup-recheck" type="button" hidden>Проверить снова</button>
+      </div>
       <p class="admin__note" id="setup-note" role="status" aria-live="polite"></p>
     </section>
   </template>
@@ -122,6 +140,6 @@
     </section>
   </template>
 
-  <script src="/admin.js?v=1"></script>
+  <script src="/admin.js?v=2"></script>
 </body>
 </html>

@@ -158,3 +158,13 @@
   .admin__form { grid-template-columns: 1fr 1fr; }
   .admin__form .field--full, .admin__actions, .admin__note { grid-column: 1 / -1; }
 }
+
+/* Экран настройки базы: пошаговая инструкция, пока подключения нет. */
+.admin__login--wide { max-width: 560px; }
+.admin__steps { margin: 0 0 20px; padding-left: 22px; list-style: decimal; color: var(--text-muted);
+  font-size: 15px; line-height: 1.6; }
+.admin__steps li { margin-bottom: 10px; }
+.admin__steps b { color: var(--navy); font-weight: 600; }
+.admin__steps code { font-size: 13px; background: var(--accent-soft);
+  color: var(--accent-on-soft); padding: 1px 6px; border-radius: 6px; }
+.admin__setup-actions { display: flex; flex-wrap: wrap; gap: 12px; }

@@ -96,16 +96,40 @@
     chrome(false);
     render('tpl-setup');
 
+    var titleEl = document.getElementById('setup-title');
     var statusEl = document.getElementById('setup-status');
+    var hintEl = document.getElementById('setup-hint');
+    var stepsEl = document.getElementById('setup-steps');
     var noteEl = document.getElementById('setup-note');
     var button = document.getElementById('setup-run');
+    var recheck = document.getElementById('setup-recheck');
 
-    statusEl.textContent = state.connected
-      ? 'База подключена, но таблиц ещё нет.'
-      : (state.error || 'База недоступна.');
+    // Два разных состояния, и подсказка у них разная. Без подключения нажимать
+    // нечего: сначала нужно завести базу и передать функциям строку подключения.
+    if (state.connected) {
+      statusEl.textContent = 'База подключена, но таблиц ещё нет.';
+    } else {
+      titleEl.textContent = 'Сначала подключим базу данных';
+      statusEl.textContent = state.error || 'База недоступна.';
+      hintEl.hidden = true;
+      stepsEl.hidden = false;
+      button.hidden = true;
+      recheck.hidden = false;
+    }
 
-    // Без подключения создавать нечего: сначала переменная окружения.
-    button.disabled = !state.connected;
+    recheck.addEventListener('click', async function () {
+      recheck.disabled = true;
+      note(noteEl, 'Проверяем…');
+      try {
+        var fresh = await api('/api/admin/setup');
+        if (fresh.ready) return showPosts();
+        if (fresh.connected) return showSetup(fresh);
+        note(noteEl, fresh.error || 'База всё ещё недоступна.', 'error');
+      } catch (err) {
+        note(noteEl, err.message, 'error');
+      }
+      recheck.disabled = false;
+    });
 
     button.addEventListener('click', async function () {
       button.disabled = true;
