@@ -60,6 +60,22 @@
   --glass-shadow: 0 1px 2px rgba(6, 30, 76, .04), 0 14px 34px rgba(6, 30, 76, .09);
   --glass-shadow-lift: 0 2px 4px rgba(6, 30, 76, .05), 0 22px 48px rgba(6, 30, 76, .13);
 
+  /* Заливка кнопок. Основание темнее фирменного (#00685A против #047F72):
+     разбавленное прозрачностью, на белом оно даёт тот же цвет, что прежняя
+     сплошная кнопка, а на цветном фоне честно подхватывает подложку.
+     Взять сам --accent-strong нельзя: любая прозрачность его высветляет,
+     и белая надпись перестаёт добирать 4.5:1. */
+  --btn-fill: linear-gradient(180deg, rgba(0, 104, 90, .92) 0%, rgba(0, 104, 90, .84) 100%);
+  --btn-fill-hover: linear-gradient(180deg, rgba(0, 104, 90, .97) 0%, rgba(0, 104, 90, .90) 100%);
+  --btn-ring: 0 0 0 1px rgba(1, 74, 66, .30);
+  --btn-top: inset 0 1px 0 rgba(255, 255, 255, .30);
+  --btn-shadow: 0 8px 20px rgba(1, 74, 66, .22);
+  --btn-shadow-hover: 0 12px 26px rgba(1, 74, 66, .28);
+
+  /* Тёмно-синяя пилюля переключателей — тоже стекло, но синее. */
+  --pill-fill: linear-gradient(180deg, rgba(6, 30, 76, .90) 0%, rgba(6, 30, 76, .78) 100%);
+  --pill-top: inset 0 1px 0 rgba(255, 255, 255, .22);
+
   /* Тёмное стекло — для секции формы и футера на тёмно-синем фоне. */
   --glass-fill-dark: linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .06) 100%);
   --glass-edge-dark: 1px solid rgba(255, 255, 255, .18);
@@ -181,15 +197,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
 }
 .btn--primary {
-  background: var(--accent-strong);
+  background: var(--btn-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--white);
-  /* Блик на верхнем ребре и мягкая тень — кнопка читается как то же стекло,
-     только залитое цветом, а не как плоский прямоугольник. */
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 8px 20px rgba(4, 127, 114, .26);
+  box-shadow: var(--btn-ring), var(--btn-top), var(--btn-shadow);
 }
 .btn--primary:hover {
-  background: var(--accent-hover);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 12px 26px rgba(4, 127, 114, .32);
+  background: var(--btn-fill-hover);
+  box-shadow: var(--btn-ring), var(--btn-top), var(--btn-shadow-hover);
 }
 .btn--ghost {
   background: var(--glass-fill);
@@ -379,9 +395,11 @@ textarea:focus-visible {
   transition: background-color .18s ease, color .18s ease;
 }
 .switch__btn.is-active {
-  background: var(--navy);
+  background: var(--pill-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--white);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 16px rgba(6, 30, 76, .22);
+  box-shadow: var(--pill-top), 0 6px 16px rgba(6, 30, 76, .20);
 }
 .switch--form {
   background: var(--glass-fill-dark);
@@ -390,7 +408,13 @@ textarea:focus-visible {
   max-width: none;
 }
 .switch--form .switch__btn { color: rgba(255, 255, 255, .7); }
-.switch--form .switch__btn.is-active { background: var(--white); color: var(--navy); }
+.switch--form .switch__btn.is-active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .84) 100%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--navy);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(0, 0, 0, .18);
+}
 
 .panel__title { font-size: 24px; max-width: 700px; }
 .panel__lead { color: var(--text-muted); max-width: 640px; margin-bottom: 28px; }
@@ -775,8 +799,17 @@ textarea:focus-visible {
   cursor: pointer;
   transition: background-color .18s ease, border-color .18s ease, color .18s ease;
 }
-.consent__btn--primary { background: var(--accent-strong); color: var(--white); }
-.consent__btn--primary:hover { background: var(--accent-hover); }
+.consent__btn--primary {
+  background: var(--btn-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--white);
+  box-shadow: var(--btn-ring), var(--btn-top);
+}
+.consent__btn--primary:hover {
+  background: var(--btn-fill-hover);
+  box-shadow: var(--btn-ring), var(--btn-top), var(--btn-shadow);
+}
 .consent__btn--ghost {
   background: var(--glass-fill);
   color: var(--navy);
@@ -850,7 +883,13 @@ textarea:focus-visible {
   color: var(--text-muted);
 }
 .lang-switch a:hover { color: var(--navy); }
-.lang-switch a.is-active { background: var(--navy); color: var(--white); }
+.lang-switch a.is-active {
+  background: var(--pill-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--white);
+  box-shadow: var(--pill-top);
+}
 
 /* ===== Юридические страницы ===== */
 .legal { padding: 32px 0 56px; }
@@ -1022,6 +1061,9 @@ textarea:focus-visible {
   .consent { background: var(--white); }
   .eyebrow { background: var(--accent-soft); }
   .switch--form { background: rgba(255, 255, 255, .12); }
+  .btn--primary, .consent__btn--primary { background: var(--accent-strong); }
+  .switch__btn.is-active, .lang-switch a.is-active { background: var(--navy); }
+  .switch--form .switch__btn.is-active { background: var(--white); }
 }
 
 /* 2. Посетитель просил систему уменьшить прозрачность — это прямое указание,
@@ -1042,6 +1084,21 @@ textarea:focus-visible {
     border-color: var(--border);
   }
   .eyebrow { background: var(--accent-soft); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .btn--primary, .consent__btn--primary {
+    background: var(--accent-strong);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .switch__btn.is-active, .lang-switch a.is-active {
+    background: var(--navy);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .switch--form .switch__btn.is-active {
+    background: var(--white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .card::before { display: none; }
   body::before,
   .section--navy::before, .section--navy::after { display: none; }

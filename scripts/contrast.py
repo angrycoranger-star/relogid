@@ -76,6 +76,35 @@ rows.append((u'белый текст на тёмной секции', ratio(WHIT
 rows.append((u'подзаголовок формы (белый 72%)',
              ratio(over(WHITE, .72, over(TEAL, .45, NAVY)), over(TEAL, .45, NAVY))))
 
+# --- Кнопки ---
+# Заливка полупрозрачная, поэтому надпись проверяется не на «цвете кнопки»,
+# а на композиции заливки с тем, что под ней. Берём самый прозрачный край
+# градиента и самую светлую подложку — это худший случай.
+def fill_stops(token):
+    value = token_value(token)
+    return [(tuple(int(n) for n in m[0].split(',')), float(m[1]))
+            for m in re.findall(r'rgba\(([\d\s,]+),\s*([\d.]+)\)', value)]
+
+def token_value(name):
+    m = re.search(r'--%s:\s*([^;]+);' % re.escape(name), CSS, re.S)
+    assert m, u'нет токена --' + name
+    return m.group(1)
+
+button_backdrops = {
+    u'белая секция': WHITE,
+    u'светлая секция': BG_LIGHT,
+    u'над пятном подсветки': over(TEAL, teal_orb, WHITE),
+    u'тёмная секция формы': over(TEAL, .45, NAVY),
+}
+
+for token, label, ink in ((u'btn-fill', u'кнопка', WHITE),
+                          (u'pill-fill', u'пилюля переключателя', WHITE)):
+    stops = fill_stops(token)
+    base, alpha = min(stops, key=lambda st: st[1])   # самый прозрачный край
+    for where, bd in button_backdrops.items():
+        rows.append((u'%s на подложке «%s»' % (label, where),
+                     ratio(ink, over(base, alpha, bd))))
+
 bad = 0
 for name, value in rows:
     good = value >= 4.5
