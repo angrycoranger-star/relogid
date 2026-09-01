@@ -93,15 +93,16 @@ light_backdrops = {
     u'светлая секция': BG_LIGHT,
     u'пятно подсветки': over(TEAL, teal_orb, WHITE),
 }
+# Кнопка отправки лежит на панели формы, а не прямо на секции.
 dark_backdrops = {
-    u'секция формы': over(TEAL, .45, NAVY),
-    u'секция формы, край': NAVY,
+    u'панель формы в пятне': over(WHITE, .06, over(TEAL, .45, NAVY)),
+    u'панель формы без пятна': over(WHITE, .06, NAVY),
 }
 
 BUTTONS = (
     (u'btn-fill', u'кнопка', ON_GLASS, light_backdrops),
     (u'pill-fill', u'активная пилюля', ON_GLASS, light_backdrops),
-    (u'btn-fill-dark', u'кнопка на тёмной секции', NAVY, dark_backdrops),
+    (u'btn-fill-dark', u'кнопка отправки', WHITE, dark_backdrops),
 )
 
 for token, label, ink, backdrops in BUTTONS:
@@ -139,6 +140,9 @@ for where, bd in ((u'без пятна', panel_plain), (u'в пятне', panel_
                     ratio(over(WHITE, underline, bd), bd)))
     rows_ui.append((u'кромка выбранной вкладки, %s' % where,
                     ratio(over(WHITE, pill_ring, bd), bd)))
+    # Кнопка отправки почти прозрачная: опознать её как кнопку помогает кромка.
+    rows_ui.append((u'кромка кнопки отправки, %s' % where,
+                    ratio(hex_rgb(token_value('btn-ring-dark').split()[-1]), bd)))
 
 bad = 0
 for name, value in rows:
