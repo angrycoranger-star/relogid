@@ -71,7 +71,7 @@ module.exports = async (req, res) => {
     publisher: {
       '@type': 'Organization',
       name: 'Relogid',
-      logo: { '@type': 'ImageObject', url: 'https://relogid.com/assets/logo.svg' }
+      logo: { '@type': 'ImageObject', url: 'https://relogid.com/assets/logo.svg?v=2' }
     }
   }]).replace(/</g, '\\u003c');
 

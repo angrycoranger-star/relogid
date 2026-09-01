@@ -17,7 +17,7 @@ function layout(options) {
   <link rel="canonical" href="${canonical}">
   <meta name="theme-color" content="#061E4C">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
 
@@ -27,7 +27,7 @@ function layout(options) {
   <meta property="og:url" content="${canonical}">
   <meta property="og:title" content="${title}">
   <meta property="og:description" content="${description}">
-  <meta property="og:image" content="https://relogid.com/assets/og.png">
+  <meta property="og:image" content="https://relogid.com/assets/og.png?v=2">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -40,7 +40,7 @@ ${options.head || ''}
   <header class="header">
     <div class="container header__inner">
       <a class="logo" href="/" aria-label="Relogid">
-        <img class="logo__img" src="/assets/logo.svg" alt="Relogid"
+        <img class="logo__img" src="/assets/logo.svg?v=2" alt="Relogid"
              onload="this.classList.add('is-ready');this.nextElementSibling.remove()"
              onerror="this.remove()">
         <span class="logo__placeholder">Relogid</span>
