@@ -22,6 +22,10 @@
   --accent-hover: #046F64;
   --accent-soft: #E6F4F2;
   --accent-on-soft: #037B6E;
+  /* Мелкий бирюзовый текст поверх стекла: сквозь полупрозрачный слой
+     просвечивает подсветка, и --accent-strong перестаёт добирать 4.5:1.
+     Этот оттенок темнее и проходит с запасом. */
+  --accent-on-glass: #046F64;
   --bg: #FFFFFF;
   --bg-light: #F5F7FA;
   --border: #E2E7EF;
@@ -31,8 +35,35 @@
 
   --radius: 12px;
   --radius-lg: 16px;
+  --radius-xl: 22px;
   --container: 1120px;
-  --shadow: 0 1px 2px rgba(11, 31, 77, .04), 0 8px 24px rgba(11, 31, 77, .06);
+
+  /* ===== Жидкое стекло =====
+     Слой состоит из четырёх вещей, и все четыре обязательны, иначе стекло
+     выглядит просто как полупрозрачный прямоугольник:
+       1) размытие фона за элементом (backdrop-filter);
+       2) вертикальный градиент заливки — сверху светлее, снизу темнее;
+       3) светлая кромка сверху (inset-подсветка) — блик на ребре;
+       4) мягкая тень снизу, чтобы слой «висел» над фоном.
+     Насыщенность в backdrop-filter поднята: под стеклом цвета не выцветают. */
+  --glass-blur: saturate(180%) blur(20px);
+  --glass-fill: linear-gradient(180deg, rgba(255, 255, 255, .84) 0%, rgba(255, 255, 255, .66) 100%);
+  --glass-fill-strong: linear-gradient(180deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .95) 100%);
+  --glass-edge: 1px solid rgba(255, 255, 255, .75);
+  --glass-ring: 0 0 0 1px rgba(6, 30, 76, .07);
+  /* Ребро: яркий блик сверху, слабее по бокам, едва заметный снизу —
+     так свет ложится на выпуклый край и слой перестаёт быть плоским. */
+  --glass-top: inset 0 1px 0 rgba(255, 255, 255, .98),
+               inset 1px 0 0 rgba(255, 255, 255, .55),
+               inset -1px 0 0 rgba(255, 255, 255, .55),
+               inset 0 -1px 0 rgba(255, 255, 255, .35);
+  --glass-shadow: 0 1px 2px rgba(6, 30, 76, .04), 0 14px 34px rgba(6, 30, 76, .09);
+  --glass-shadow-lift: 0 2px 4px rgba(6, 30, 76, .05), 0 22px 48px rgba(6, 30, 76, .13);
+
+  /* Тёмное стекло — для секции формы и футера на тёмно-синем фоне. */
+  --glass-fill-dark: linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .06) 100%);
+  --glass-edge-dark: 1px solid rgba(255, 255, 255, .18);
+  --glass-top-dark: inset 0 1px 0 rgba(255, 255, 255, .22);
 }
 
 * { box-sizing: border-box; }
@@ -48,6 +79,88 @@ body {
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
 }
+
+/* Стекло видно только тогда, когда за ним что-то есть. Даём странице мягкую
+   среду — большие размытые пятна фирменных цветов под секциями. Прозрачность
+   низкая: на глаз это читается как подсветка бумаги, а не как цветной фон.
+   Рисуем псевдоэлементами, чтобы не тащить декоративную разметку в каждый
+   HTML-файл: подсветка — оформление, ей нечего делать в тексте страницы. */
+.hero,
+.section {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hero::before,
+.hero::after,
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.hero::before {
+  width: 620px;
+  height: 620px;
+  top: -260px;
+  right: -140px;
+  background: radial-gradient(circle, rgba(4, 145, 130, .34) 0%, rgba(4, 145, 130, 0) 68%);
+}
+.hero::after {
+  width: 560px;
+  height: 560px;
+  bottom: -300px;
+  left: -160px;
+  background: radial-gradient(circle, rgba(6, 30, 76, .21) 0%, rgba(6, 30, 76, 0) 68%);
+}
+.section:not(.section--light):not(.section--navy)::before {
+  width: 1100px;
+  height: 620px;
+  top: 12%;
+  right: -260px;
+  background: radial-gradient(ellipse at center, rgba(4, 145, 130, .26) 0%, rgba(4, 145, 130, 0) 68%);
+}
+.section:not(.section--light):not(.section--navy)::after {
+  width: 900px;
+  height: 560px;
+  bottom: -180px;
+  left: -300px;
+  background: radial-gradient(ellipse at center, rgba(6, 30, 76, .18) 0%, rgba(6, 30, 76, 0) 68%);
+}
+.section--light::before {
+  width: 1080px;
+  height: 640px;
+  top: 8%;
+  left: 34%;
+  background: radial-gradient(ellipse at center, rgba(4, 145, 130, .28) 0%, rgba(4, 145, 130, 0) 68%);
+}
+.section--light::after {
+  width: 900px;
+  height: 600px;
+  bottom: -220px;
+  left: -320px;
+  background: radial-gradient(ellipse at center, rgba(6, 30, 76, .20) 0%, rgba(6, 30, 76, 0) 68%);
+}
+.section--navy::before {
+  width: 820px;
+  height: 820px;
+  top: -320px;
+  right: -240px;
+  background: radial-gradient(circle, rgba(4, 145, 130, .45) 0%, rgba(4, 145, 130, 0) 66%);
+}
+.section--navy::after {
+  width: 640px;
+  height: 640px;
+  bottom: -340px;
+  left: -200px;
+  background: radial-gradient(circle, rgba(4, 145, 130, .26) 0%, rgba(4, 145, 130, 0) 66%);
+}
+
+/* Содержимое секций лежит над подсветкой. */
+.hero > .container,
+.section > .container { position: relative; z-index: 1; }
 
 h1, h2, h3, h4 { color: var(--navy); line-height: 1.2; margin: 0 0 12px; font-weight: 700; }
 p { margin: 0 0 12px; }
@@ -80,10 +193,29 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   cursor: pointer;
   transition: background-color .18s ease, color .18s ease, border-color .18s ease, transform .18s ease;
 }
-.btn--primary { background: var(--accent-strong); color: var(--white); }
-.btn--primary:hover { background: var(--accent-hover); }
-.btn--ghost { background: transparent; color: var(--navy); border-color: var(--border); }
-.btn--ghost:hover { border-color: var(--navy-400); }
+.btn--primary {
+  background: var(--accent-strong);
+  color: var(--white);
+  /* Блик на верхнем ребре и мягкая тень — кнопка читается как то же стекло,
+     только залитое цветом, а не как плоский прямоугольник. */
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 8px 20px rgba(4, 127, 114, .26);
+}
+.btn--primary:hover {
+  background: var(--accent-hover);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 12px 26px rgba(4, 127, 114, .32);
+}
+.btn--ghost {
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  color: var(--navy);
+  border-color: rgba(255, 255, 255, .8);
+  box-shadow: var(--glass-ring), var(--glass-top);
+}
+.btn--ghost:hover {
+  border-color: rgba(255, 255, 255, .95);
+  box-shadow: var(--glass-ring), var(--glass-top), 0 10px 24px rgba(6, 30, 76, .10);
+}
 .btn--sm { padding: 10px 18px; font-size: 14px; }
 .btn--wide { width: 100%; padding: 16px 26px; font-size: 16px; }
 .btn:active { transform: translateY(1px); }
@@ -102,9 +234,11 @@ textarea:focus-visible {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, .92);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .78) 0%, rgba(255, 255, 255, .62) 100%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid rgba(255, 255, 255, .6);
+  box-shadow: 0 1px 0 rgba(6, 30, 76, .06), var(--glass-top);
 }
 .header__inner {
   display: flex;
@@ -140,8 +274,12 @@ textarea:focus-visible {
   margin-bottom: 16px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent-on-soft);
+  background: linear-gradient(180deg, rgba(230, 244, 242, .97) 0%, rgba(230, 244, 242, .90) 100%);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid rgba(255, 255, 255, .8);
+  box-shadow: var(--glass-top);
+  color: var(--accent-on-glass);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .01em;
@@ -176,9 +314,12 @@ textarea:focus-visible {
   display: inline-flex;
   padding: 4px;
   margin-bottom: 32px;
-  background: var(--white);
-  border: 1px solid var(--border);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge);
   border-radius: 999px;
+  box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow);
   width: 100%;
   max-width: 420px;
 }
@@ -195,8 +336,17 @@ textarea:focus-visible {
   cursor: pointer;
   transition: background-color .18s ease, color .18s ease;
 }
-.switch__btn.is-active { background: var(--navy); color: var(--white); }
-.switch--form { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); max-width: none; }
+.switch__btn.is-active {
+  background: var(--navy);
+  color: var(--white);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18), 0 6px 16px rgba(6, 30, 76, .22);
+}
+.switch--form {
+  background: var(--glass-fill-dark);
+  border: var(--glass-edge-dark);
+  box-shadow: var(--glass-top-dark);
+  max-width: none;
+}
 .switch--form .switch__btn { color: rgba(255, 255, 255, .7); }
 .switch--form .switch__btn.is-active { background: var(--white); color: var(--navy); }
 
@@ -211,11 +361,14 @@ textarea:focus-visible {
   margin-bottom: 32px;
 }
 .benefit {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  border: var(--glass-edge);
+  border-radius: var(--radius-xl);
   padding: 24px;
+  box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow);
+  transition: transform .22s ease, box-shadow .22s ease;
 }
+.benefit:hover { transform: translateY(-2px); box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow-lift); }
 .benefit h3 { font-size: 17px; margin-bottom: 8px; }
 .benefit p { color: var(--text-muted); font-size: 15px; margin: 0; }
 
@@ -224,17 +377,20 @@ textarea:focus-visible {
 .step {
   position: relative;
   padding: 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--white);
+  border: var(--glass-edge);
+  border-radius: var(--radius-xl);
+  background: var(--glass-fill);
+  box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow);
+  transition: transform .22s ease, box-shadow .22s ease;
 }
+.step:hover { transform: translateY(-2px); box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow-lift); }
 .step__num {
   display: inline-block;
   margin-bottom: 12px;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: .08em;
-  color: var(--accent-strong);
+  color: var(--accent-on-glass);
 }
 .step__title { font-size: 17px; margin-bottom: 8px; }
 .step p { color: var(--text-muted); font-size: 15px; margin: 0; }
@@ -251,12 +407,25 @@ textarea:focus-visible {
 .cards { display: grid; gap: 16px; margin-bottom: 40px; }
 .cards:last-child { margin-bottom: 0; }
 .card {
-  background: var(--white);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-fill);
+  border: var(--glass-edge);
+  border-radius: var(--radius-xl);
   padding: 24px;
-  box-shadow: var(--shadow);
+  box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow);
+  transition: transform .22s ease, box-shadow .22s ease;
 }
+/* Скользящий блик по верхнему левому углу — то самое «мокрое» ребро стекла. */
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 42%);
+  pointer-events: none;
+}
+.card > * { position: relative; }
+.card:hover { transform: translateY(-3px); box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow-lift); }
 .card__title { font-size: 17px; margin-bottom: 8px; }
 .card p { color: var(--text-muted); font-size: 15px; margin: 0; }
 
@@ -277,6 +446,20 @@ textarea:focus-visible {
 .trust__text { color: var(--text-muted); margin: 0; max-width: 380px; }
 
 /* ===== Форма ===== */
+/* Тёмное стекло: та же конструкция, что и на светлых секциях, только заливка
+   светлая и полупрозрачная поверх тёмно-синего — панель проявляется краем. */
+.section--navy > .container {
+  background: var(--glass-fill-dark);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge-dark);
+  border-radius: 28px;
+  box-shadow: var(--glass-top-dark), 0 24px 60px rgba(0, 0, 0, .22);
+  padding: 32px 22px 36px;
+  /* Панель не должна упираться в края экрана: на телефоне оставляем поля,
+     на десктопе ограничение по ширине контейнера всё равно строже. */
+  width: calc(100% - 32px);
+}
 .form { margin-top: 8px; }
 .fields { display: grid; gap: 16px; margin-bottom: 24px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
@@ -289,15 +472,22 @@ textarea:focus-visible {
   font: inherit;
   font-size: 15px;
   color: var(--text);
-  background: var(--white);
-  border: 1px solid transparent;
+  /* Заливка полей нарочно почти непрозрачная: сквозь поле ввода не должно
+     просвечивать ничего, иначе введённый текст читается хуже. Стеклянными
+     здесь остаются только кромка и тень. */
+  background: var(--glass-fill-strong);
+  border: 1px solid rgba(255, 255, 255, .7);
   border-radius: var(--radius);
-  transition: border-color .18s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(6, 30, 76, .10);
+  transition: border-color .18s ease, box-shadow .18s ease;
 }
 .field textarea { resize: vertical; min-height: 96px; }
 .field input:focus,
 .field select:focus,
-.field textarea:focus { border-color: var(--accent); }
+.field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 3px rgba(4, 145, 130, .18);
+}
 .field input:invalid.is-touched { border-color: #E4614F; }
 .form__note {
   margin: 14px 0 0;
@@ -401,9 +591,10 @@ textarea:focus-visible {
   display: grid;
   gap: 16px;
   padding: 26px;
-  background: var(--bg-light);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  background: var(--glass-fill);
+  border: var(--glass-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow);
 }
 .ask__form .field__label { color: var(--navy); }
 .ask__form input, .ask__form textarea { border-color: var(--border); }
@@ -431,11 +622,14 @@ textarea:focus-visible {
   right: 16px;
   bottom: 16px;
   max-width: 420px;
-  background: var(--white);
+  background: var(--glass-fill-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
   color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  box-shadow: 0 2px 6px rgba(6, 30, 76, .06), 0 18px 44px rgba(6, 30, 76, .14);
+  border: var(--glass-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-ring), var(--glass-top),
+              0 2px 6px rgba(6, 30, 76, .06), 0 18px 44px rgba(6, 30, 76, .16);
   animation: consent-in .34s cubic-bezier(.22, .68, .36, 1) both;
 }
 @keyframes consent-in {
@@ -454,7 +648,7 @@ textarea:focus-visible {
 .consent__text { font-size: 15px; line-height: 1.6; margin: 0; color: var(--text-muted); }
 .consent__link {
   font-size: 14px;
-  color: var(--accent-strong);
+  color: var(--accent-on-glass);
   text-decoration: underline;
   text-underline-offset: 3px;
   align-self: flex-start;
@@ -495,9 +689,10 @@ textarea:focus-visible {
 .consent__btn--primary { background: var(--accent-strong); color: var(--white); }
 .consent__btn--primary:hover { background: var(--accent-hover); }
 .consent__btn--ghost {
-  background: var(--white);
+  background: var(--glass-fill);
   color: var(--navy);
-  border-color: var(--border);
+  border-color: rgba(255, 255, 255, .8);
+  box-shadow: var(--glass-ring), var(--glass-top);
 }
 .consent__btn--ghost:hover { border-color: var(--navy-400); }
 .consent__btn--quiet {
@@ -551,8 +746,12 @@ textarea:focus-visible {
   display: inline-flex;
   gap: 2px;
   padding: 3px;
-  border: 1px solid var(--border);
+  background: var(--glass-fill);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: var(--glass-edge);
   border-radius: 999px;
+  box-shadow: var(--glass-ring), var(--glass-top);
   font-size: 13px;
   font-weight: 600;
 }
@@ -714,4 +913,62 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; }
+}
+
+/* ===== Стекло: запасные варианты =====
+   Прозрачность — украшение, а не условие работы сайта. Три случая, в которых
+   от неё нужно отказаться, и в каждом слои становятся плотными. */
+
+/* 1. Браузер не умеет backdrop-filter (или он отключён флагом). Полупрозрачные
+      слои без размытия дают грязный фон, поэтому делаем их непрозрачными. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .header { background: rgba(255, 255, 255, .97); }
+  .btn--ghost,
+  .switch,
+  .lang-switch,
+  .benefit,
+  .step,
+  .card,
+  .ask__form,
+  .consent { background: var(--white); }
+  .eyebrow { background: var(--accent-soft); }
+  .switch--form { background: rgba(255, 255, 255, .12); }
+}
+
+/* 2. Посетитель просил систему уменьшить прозрачность — это прямое указание,
+      а не предпочтение оформления. Убираем и размытие, и подсветку. */
+@media (prefers-reduced-transparency: reduce) {
+  .header { background: var(--white); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .btn--ghost,
+  .switch,
+  .lang-switch,
+  .benefit,
+  .step,
+  .card,
+  .ask__form,
+  .consent {
+    background: var(--white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: var(--border);
+  }
+  .eyebrow { background: var(--accent-soft); backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .card::before { display: none; }
+  .hero::before, .hero::after,
+  .section::before, .section::after { display: none; }
+}
+
+/* 3. Режим повышенного контраста: кромка из белого блика в нём не видна,
+      возвращаем сплошную границу. */
+@media (prefers-contrast: more) {
+  .benefit, .step, .card, .switch, .lang-switch, .ask__form, .consent, .btn--ghost {
+    border-color: var(--navy-400);
+  }
+}
+
+/* Карточки не двигаются, если посетитель просил убрать анимацию:
+   правило * { transition: none } выше отключает переход, а этим снимаем
+   и само смещение при наведении. */
+@media (prefers-reduced-motion: reduce) {
+  .benefit:hover, .step:hover, .card:hover { transform: none; }
 }
