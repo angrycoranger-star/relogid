@@ -43,7 +43,7 @@ ${options.head || ''}
         <img class="logo__img" src="/assets/logo.svg" alt="Relogid"
              onload="this.classList.add('is-ready');this.nextElementSibling.remove()"
              onerror="this.remove()">
-        <span class="logo__placeholder">Relogid.</span>
+        <span class="logo__placeholder">Relogid</span>
       </a>
       <nav class="header__nav">
         <a href="/#how">Как мы работаем</a>
@@ -61,7 +61,7 @@ ${options.body}
   <footer class="footer">
     <div class="container footer__inner">
       <div class="footer__brand">
-        <span class="footer__logo">Relogid.</span>
+        <span class="footer__logo">Relogid</span>
         <p class="footer__tagline">Релокация на Кипр для компаний и частных лиц.</p>
       </div>
       <div class="footer__contacts">

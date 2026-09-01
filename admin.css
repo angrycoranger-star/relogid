@@ -24,7 +24,7 @@
   flex-wrap: wrap;
 }
 .admin__brand { font-weight: 800; font-size: 16px; letter-spacing: -.01em; }
-.admin__brand-dot { color: var(--accent); }
+.admin__brand-note { font-weight: 500; opacity: .72; }
 
 .admin__tabs { display: flex; gap: 4px; }
 .admin__tab {
