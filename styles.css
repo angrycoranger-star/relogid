@@ -78,9 +78,6 @@
   --btn-fill-dark: linear-gradient(180deg, rgba(223, 243, 239, .86) 0%, rgba(223, 243, 239, .62) 100%);
   --btn-fill-dark-hover: linear-gradient(180deg, rgba(223, 243, 239, .96) 0%, rgba(223, 243, 239, .78) 100%);
   --btn-ring-dark: 0 0 0 1px rgba(53, 198, 172, .55);
-  /* Белое стекло без мятного тона — для вкладок формы: они не действие,
-     и подсвечивать их бирюзой не за что. */
-  --tab-fill-dark: linear-gradient(180deg, rgba(255, 255, 255, .84) 0%, rgba(255, 255, 255, .62) 100%);
 
   /* Активные пилюли переключателей — то же стекло, чуть плотнее. */
   --pill-fill: linear-gradient(180deg, rgba(230, 244, 242, .82) 0%, rgba(230, 244, 242, .55) 100%);
@@ -422,18 +419,20 @@ textarea:focus-visible {
   box-shadow: var(--pill-ring), var(--pill-top), 0 6px 16px rgba(6, 30, 76, .10);
 }
 .switch--form {
-  background: var(--glass-fill-dark);
-  border: var(--glass-edge-dark);
-  box-shadow: var(--glass-top-dark);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .22);
+  box-shadow: none;
   max-width: none;
 }
 .switch--form .switch__btn { color: rgba(255, 255, 255, .7); }
 .switch--form .switch__btn.is-active {
-  background: var(--tab-fill-dark);
+  /* Выбранную половину отличает не заливка, а кромка: 55% белого дают
+     3.47 к соседней половине — норма для индикатора состояния 3:1. */
+  background: linear-gradient(180deg, rgba(255, 255, 255, .20) 0%, rgba(255, 255, 255, .12) 100%);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: var(--navy);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 6px 16px rgba(0, 0, 0, .18);
+  color: var(--white);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .55), inset 0 1px 0 rgba(255, 255, 255, .3);
 }
 
 .panel__title { font-size: 24px; max-width: 700px; }
@@ -622,6 +621,52 @@ textarea:focus-visible {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9), 0 0 0 3px rgba(4, 145, 130, .18);
 }
 .field input:invalid.is-touched { border-color: #E4614F; }
+
+/* ===== Поля формы заявки на тёмной секции =====
+   Заливки нет: поле обозначено только линией снизу. Линия здесь —
+   единственный признак поля, поэтому её яркость выбрана не на глаз:
+   при 55% белого она даёт 3.47 к фону в самом светлом месте подсветки,
+   а граница элемента управления должна брать 3:1. */
+.section--navy .field input,
+.section--navy .field select,
+.section--navy .field textarea {
+  background: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(255, 255, 255, .55);
+  border-radius: 0;
+  padding: 12px 2px;
+  color: var(--white);
+  caret-color: var(--white);
+  box-shadow: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.section--navy .field textarea { min-height: 104px; }
+.section--navy .field ::placeholder { color: rgba(255, 255, 255, .78); }
+/* Список вариантов рисует система: без явного цвета он может выйти
+   белым по белому, потому что поле задаёт белый текст. */
+.section--navy .field select option { color: var(--text); background: var(--white); }
+.section--navy .field input:hover,
+.section--navy .field select:hover,
+.section--navy .field textarea:hover { border-bottom-color: rgba(255, 255, 255, .8); }
+.section--navy .field input:focus,
+.section--navy .field select:focus,
+.section--navy .field textarea:focus {
+  border-bottom-color: #35C6AC;
+  box-shadow: 0 1px 0 #35C6AC;
+}
+.section--navy .field input:invalid.is-touched { border-bottom-color: #FF9C8A; }
+
+/* Автозаполнение: браузер перекрашивает поле своим фоном и тёмным текстом.
+   Здесь текст белый, поэтому подставленный адрес стал бы белым по белому.
+   Цвет текста задаём через -webkit-text-fill-color, а заливку отодвигаем
+   бесконечным переходом — перебить её напрямую нельзя. */
+.section--navy .field input:-webkit-autofill,
+.section--navy .field input:-webkit-autofill:hover,
+.section--navy .field input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--white);
+  caret-color: var(--white);
+  transition: background-color 100000s ease-in-out 0s, border-color .18s ease;
+}
 .form__note {
   margin: 14px 0 0;
   min-height: 22px;
@@ -1084,8 +1129,9 @@ textarea:focus-visible {
   .btn--primary, .consent__btn--primary,
   .switch__btn.is-active, .lang-switch a.is-active { background: var(--accent-soft); }
   .btn--ghost { background: var(--white); }
-  .section--navy .btn--primary,
-  .switch--form .switch__btn.is-active { background: var(--white); }
+  .section--navy .btn--primary { background: var(--white); }
+  .switch--form { background: rgba(255, 255, 255, .10); }
+  .switch--form .switch__btn.is-active { background: #3A4D72; box-shadow: none; }
 }
 
 /* 2. Посетитель просил систему уменьшить прозрачность — это прямое указание,
@@ -1113,9 +1159,15 @@ textarea:focus-visible {
     -webkit-backdrop-filter: none;
   }
   .btn--ghost,
-  .section--navy .btn--primary,
-  .switch--form .switch__btn.is-active {
+  .section--navy .btn--primary {
     background: var(--white);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .switch--form { background: rgba(255, 255, 255, .10); }
+  .switch--form .switch__btn.is-active {
+    background: #3A4D72;
+    box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }

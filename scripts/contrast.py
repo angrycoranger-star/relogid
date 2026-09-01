@@ -60,6 +60,7 @@ backdrops = {
 }
 
 rows = []
+rows_ui = []   # границы элементов управления: норма 3:1, не 4.5
 for name, bd in backdrops.items():
     surface = over(WHITE, GLASS, bd)
     rows.append((u'%s — основной текст' % name, ratio(MUTED, surface)))
@@ -70,8 +71,6 @@ for name, bd in backdrops.items():
 consent = over(WHITE, GLASS_STRONG, over(TEAL, teal_orb, BG_LIGHT))
 rows.append((u'баннер согласия — текст', ratio(MUTED, consent)))
 rows.append((u'баннер согласия — ссылка', ratio(ON_GLASS, consent)))
-field = over(WHITE, GLASS_STRONG, over(TEAL, .45, NAVY))
-rows.append((u'введённый текст в поле формы', ratio(TEXT, field)))
 rows.append((u'белый текст на тёмной секции', ratio(WHITE, over(TEAL, .45, NAVY))))
 rows.append((u'подзаголовок формы (белый 72%)',
              ratio(over(WHITE, .72, over(TEAL, .45, NAVY)), over(TEAL, .45, NAVY))))
@@ -103,7 +102,6 @@ BUTTONS = (
     (u'btn-fill', u'кнопка', ON_GLASS, light_backdrops),
     (u'pill-fill', u'активная пилюля', ON_GLASS, light_backdrops),
     (u'btn-fill-dark', u'кнопка на тёмной секции', NAVY, dark_backdrops),
-    (u'tab-fill-dark', u'вкладка формы', NAVY, dark_backdrops),
 )
 
 for token, label, ink, backdrops in BUTTONS:
@@ -112,12 +110,47 @@ for token, label, ink, backdrops in BUTTONS:
         rows.append((u'%s на подложке «%s»' % (label, where),
                      ratio(ink, over(base, alpha, bd))))
 
+# --- Форма заявки на тёмной секции ---
+# Заливки у полей нет: текст лежит прямо на панели формы, а поле обозначено
+# линией снизу. Линия — единственный признак поля, поэтому у неё норма как
+# у границы элемента управления: 3:1.
+panel_glow = over(WHITE, .06, over(TEAL, .45, NAVY))   # самый прозрачный край панели
+panel_plain = over(WHITE, .06, NAVY)
+
+def alpha_of(pattern):
+    m = re.search(pattern, CSS, re.S)
+    assert m, u'не найдено в стилях: ' + pattern
+    return float(m.group(1))
+
+underline = alpha_of(r'border-bottom: 1\.5px solid rgba\(255, 255, 255, ([\d.]+)\)')
+placeholder = alpha_of(r'\.section--navy \.field ::placeholder \{ color: rgba\(255, 255, 255, ([\d.]+)\)')
+pill_ring = alpha_of(r'box-shadow: 0 0 0 1px rgba\(255, 255, 255, ([\d.]+)\), inset 0 1px 0')
+pill_fill = min(float(a) for a in re.findall(
+    r'rgba\(255, 255, 255, ([\d.]+)\) 100%\);\n  -webkit-backdrop-filter', CSS))
+
+for where, bd in ((u'без пятна', panel_plain), (u'в пятне', panel_glow)):
+    rows.append((u'введённый текст в поле, %s' % where, ratio(WHITE, bd)))
+    rows.append((u'подсказка в поле, %s' % where, ratio(over(WHITE, placeholder, bd), bd)))
+    rows.append((u'текст выбранной вкладки, %s' % where,
+                 ratio(WHITE, over(WHITE, pill_fill, bd))))
+    rows.append((u'текст невыбранной вкладки, %s' % where,
+                 ratio(over(WHITE, .70, bd), bd)))
+    rows_ui.append((u'линия под полем, %s' % where,
+                    ratio(over(WHITE, underline, bd), bd)))
+    rows_ui.append((u'кромка выбранной вкладки, %s' % where,
+                    ratio(over(WHITE, pill_ring, bd), bd)))
+
 bad = 0
 for name, value in rows:
     good = value >= 4.5
     bad += 0 if good else 1
     print(u'%s  %5.2f  %s' % ('OK  ' if good else 'МАЛО', value, name))
+for name, value in rows_ui:
+    good = value >= 3.0
+    bad += 0 if good else 1
+    print(u'%s  %5.2f  %s  (норма 3:1)' % ('OK  ' if good else 'МАЛО', value, name))
+
 print(u'\nзаливка стекла снизу: %.2f, плотная: %.2f, самое сильное пятно: %.2f'
       % (GLASS, GLASS_STRONG, teal_orb))
-print(u'проблемных пар: %d из %d' % (bad, len(rows)))
+print(u'проблемных пар: %d из %d' % (bad, len(rows) + len(rows_ui)))
 sys.exit(1 if bad else 0)
