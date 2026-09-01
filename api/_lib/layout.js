@@ -32,7 +32,7 @@ function layout(options) {
   <meta name="twitter:card" content="summary_large_image">
 ${options.head || ''}
   <link rel="preload" href="/assets/fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css?v=6">
+  <link rel="stylesheet" href="/styles.css?v=7">
 </head>
 <body>
 
