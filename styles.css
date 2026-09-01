@@ -60,21 +60,32 @@
   --glass-shadow: 0 1px 2px rgba(6, 30, 76, .04), 0 14px 34px rgba(6, 30, 76, .09);
   --glass-shadow-lift: 0 2px 4px rgba(6, 30, 76, .05), 0 22px 48px rgba(6, 30, 76, .13);
 
-  /* Заливка кнопок. Основание темнее фирменного (#00685A против #047F72):
-     разбавленное прозрачностью, на белом оно даёт тот же цвет, что прежняя
-     сплошная кнопка, а на цветном фоне честно подхватывает подложку.
-     Взять сам --accent-strong нельзя: любая прозрачность его высветляет,
-     и белая надпись перестаёт добирать 4.5:1. */
-  --btn-fill: linear-gradient(180deg, rgba(0, 104, 90, .92) 0%, rgba(0, 104, 90, .84) 100%);
-  --btn-fill-hover: linear-gradient(180deg, rgba(0, 104, 90, .97) 0%, rgba(0, 104, 90, .90) 100%);
-  --btn-ring: 0 0 0 1px rgba(1, 74, 66, .30);
-  --btn-top: inset 0 1px 0 rgba(255, 255, 255, .30);
-  --btn-shadow: 0 8px 20px rgba(1, 74, 66, .22);
-  --btn-shadow-hover: 0 12px 26px rgba(1, 74, 66, .28);
+  /* Заливка кнопок. Кнопки светлые и по-настоящему прозрачные, надпись
+     тёмная. Обратный порядок — белый текст на цветной заливке — такой
+     прозрачности не выдерживает: заливка светлеет от подложки, и надпись
+     перестаёт добирать 4.5:1 уже при 15% прозрачности. С тёмной надписью
+     на светлом стекле запас есть даже при 66%. */
+  --btn-fill: linear-gradient(180deg, rgba(230, 244, 242, .62) 0%, rgba(230, 244, 242, .34) 100%);
+  --btn-fill-hover: linear-gradient(180deg, rgba(230, 244, 242, .80) 0%, rgba(230, 244, 242, .52) 100%);
+  --btn-ink: var(--accent-on-glass);
+  --btn-ring: 0 0 0 1px rgba(4, 145, 130, .38);
+  --btn-top: inset 0 1px 0 rgba(255, 255, 255, .9);
+  --btn-shadow: 0 8px 22px rgba(6, 30, 76, .10);
+  --btn-shadow-hover: 0 12px 28px rgba(6, 30, 76, .14);
 
-  /* Тёмно-синяя пилюля переключателей — тоже стекло, но синее. */
-  --pill-fill: linear-gradient(180deg, rgba(6, 30, 76, .90) 0%, rgba(6, 30, 76, .78) 100%);
-  --pill-top: inset 0 1px 0 rgba(255, 255, 255, .22);
+  /* На тёмно-синей секции мятное стекло ушло бы в темноту, поэтому там
+     заливка белая, а надпись — тёмно-синяя. */
+  --btn-fill-dark: linear-gradient(180deg, rgba(223, 243, 239, .86) 0%, rgba(223, 243, 239, .62) 100%);
+  --btn-fill-dark-hover: linear-gradient(180deg, rgba(223, 243, 239, .96) 0%, rgba(223, 243, 239, .78) 100%);
+  --btn-ring-dark: 0 0 0 1px rgba(53, 198, 172, .55);
+  /* Белое стекло без мятного тона — для вкладок формы: они не действие,
+     и подсвечивать их бирюзой не за что. */
+  --tab-fill-dark: linear-gradient(180deg, rgba(255, 255, 255, .84) 0%, rgba(255, 255, 255, .62) 100%);
+
+  /* Активные пилюли переключателей — то же стекло, чуть плотнее. */
+  --pill-fill: linear-gradient(180deg, rgba(230, 244, 242, .82) 0%, rgba(230, 244, 242, .55) 100%);
+  --pill-ring: 0 0 0 1px rgba(4, 145, 130, .32);
+  --pill-top: inset 0 1px 0 rgba(255, 255, 255, .9);
 
   /* Тёмное стекло — для секции формы и футера на тёмно-синем фоне. */
   --glass-fill-dark: linear-gradient(180deg, rgba(255, 255, 255, .14) 0%, rgba(255, 255, 255, .06) 100%);
@@ -200,24 +211,33 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: var(--btn-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: var(--white);
+  color: var(--btn-ink);
   box-shadow: var(--btn-ring), var(--btn-top), var(--btn-shadow);
 }
 .btn--primary:hover {
   background: var(--btn-fill-hover);
   box-shadow: var(--btn-ring), var(--btn-top), var(--btn-shadow-hover);
 }
+/* На тёмной секции формы то же стекло, но белое и с тёмно-синей надписью. */
+.section--navy .btn--primary {
+  background: var(--btn-fill-dark);
+  color: var(--navy);
+  box-shadow: var(--btn-ring-dark), var(--btn-top), 0 10px 26px rgba(4, 145, 130, .30);
+}
+.section--navy .btn--primary:hover {
+  background: var(--btn-fill-dark-hover);
+  box-shadow: var(--btn-ring-dark), var(--btn-top), 0 14px 32px rgba(0, 0, 0, .28);
+}
 .btn--ghost {
-  background: var(--glass-fill);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .62) 0%, rgba(255, 255, 255, .38) 100%);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   color: var(--navy);
-  border-color: rgba(255, 255, 255, .8);
+  border-color: transparent;
   box-shadow: var(--glass-ring), var(--glass-top);
 }
 .btn--ghost:hover {
-  border-color: rgba(255, 255, 255, .95);
-  box-shadow: var(--glass-ring), var(--glass-top), 0 10px 24px rgba(6, 30, 76, .10);
+  box-shadow: 0 0 0 1px rgba(6, 30, 76, .16), var(--glass-top), 0 10px 24px rgba(6, 30, 76, .10);
 }
 .btn--sm { padding: 10px 18px; font-size: 14px; }
 .btn--wide { width: 100%; padding: 16px 26px; font-size: 16px; }
@@ -398,8 +418,8 @@ textarea:focus-visible {
   background: var(--pill-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: var(--white);
-  box-shadow: var(--pill-top), 0 6px 16px rgba(6, 30, 76, .20);
+  color: var(--btn-ink);
+  box-shadow: var(--pill-ring), var(--pill-top), 0 6px 16px rgba(6, 30, 76, .10);
 }
 .switch--form {
   background: var(--glass-fill-dark);
@@ -409,7 +429,7 @@ textarea:focus-visible {
 }
 .switch--form .switch__btn { color: rgba(255, 255, 255, .7); }
 .switch--form .switch__btn.is-active {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .84) 100%);
+  background: var(--tab-fill-dark);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
   color: var(--navy);
@@ -803,7 +823,7 @@ textarea:focus-visible {
   background: var(--btn-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: var(--white);
+  color: var(--btn-ink);
   box-shadow: var(--btn-ring), var(--btn-top);
 }
 .consent__btn--primary:hover {
@@ -887,8 +907,8 @@ textarea:focus-visible {
   background: var(--pill-fill);
   -webkit-backdrop-filter: var(--glass-blur);
   backdrop-filter: var(--glass-blur);
-  color: var(--white);
-  box-shadow: var(--pill-top);
+  color: var(--btn-ink);
+  box-shadow: var(--pill-ring), var(--pill-top);
 }
 
 /* ===== Юридические страницы ===== */
@@ -1061,8 +1081,10 @@ textarea:focus-visible {
   .consent { background: var(--white); }
   .eyebrow { background: var(--accent-soft); }
   .switch--form { background: rgba(255, 255, 255, .12); }
-  .btn--primary, .consent__btn--primary { background: var(--accent-strong); }
-  .switch__btn.is-active, .lang-switch a.is-active { background: var(--navy); }
+  .btn--primary, .consent__btn--primary,
+  .switch__btn.is-active, .lang-switch a.is-active { background: var(--accent-soft); }
+  .btn--ghost { background: var(--white); }
+  .section--navy .btn--primary,
   .switch--form .switch__btn.is-active { background: var(--white); }
 }
 
@@ -1084,16 +1106,14 @@ textarea:focus-visible {
     border-color: var(--border);
   }
   .eyebrow { background: var(--accent-soft); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .btn--primary, .consent__btn--primary {
-    background: var(--accent-strong);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+  .btn--primary, .consent__btn--primary,
   .switch__btn.is-active, .lang-switch a.is-active {
-    background: var(--navy);
+    background: var(--accent-soft);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
+  .btn--ghost,
+  .section--navy .btn--primary,
   .switch--form .switch__btn.is-active {
     background: var(--white);
     backdrop-filter: none;

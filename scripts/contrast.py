@@ -77,31 +77,38 @@ rows.append((u'подзаголовок формы (белый 72%)',
              ratio(over(WHITE, .72, over(TEAL, .45, NAVY)), over(TEAL, .45, NAVY))))
 
 # --- Кнопки ---
-# Заливка полупрозрачная, поэтому надпись проверяется не на «цвете кнопки»,
-# а на композиции заливки с тем, что под ней. Берём самый прозрачный край
-# градиента и самую светлую подложку — это худший случай.
-def fill_stops(token):
-    value = token_value(token)
-    return [(tuple(int(n) for n in m[0].split(',')), float(m[1]))
-            for m in re.findall(r'rgba\(([\d\s,]+),\s*([\d.]+)\)', value)]
-
+# Кнопки светлые и полупрозрачные, надпись тёмная. Значит худший случай —
+# самая ТЁМНАЯ подложка: она просвечивает сквозь заливку и сближается
+# по светлоте с надписью. Берём самый прозрачный край градиента.
 def token_value(name):
     m = re.search(r'--%s:\s*([^;]+);' % re.escape(name), CSS, re.S)
     assert m, u'нет токена --' + name
     return m.group(1)
 
-button_backdrops = {
+def fill_stops(token):
+    return [(tuple(int(n) for n in m[0].split(',')), float(m[1]))
+            for m in re.findall(r'rgba\(([\d\s,]+),\s*([\d.]+)\)', token_value(token))]
+
+light_backdrops = {
     u'белая секция': WHITE,
     u'светлая секция': BG_LIGHT,
-    u'над пятном подсветки': over(TEAL, teal_orb, WHITE),
-    u'тёмная секция формы': over(TEAL, .45, NAVY),
+    u'пятно подсветки': over(TEAL, teal_orb, WHITE),
+}
+dark_backdrops = {
+    u'секция формы': over(TEAL, .45, NAVY),
+    u'секция формы, край': NAVY,
 }
 
-for token, label, ink in ((u'btn-fill', u'кнопка', WHITE),
-                          (u'pill-fill', u'пилюля переключателя', WHITE)):
-    stops = fill_stops(token)
-    base, alpha = min(stops, key=lambda st: st[1])   # самый прозрачный край
-    for where, bd in button_backdrops.items():
+BUTTONS = (
+    (u'btn-fill', u'кнопка', ON_GLASS, light_backdrops),
+    (u'pill-fill', u'активная пилюля', ON_GLASS, light_backdrops),
+    (u'btn-fill-dark', u'кнопка на тёмной секции', NAVY, dark_backdrops),
+    (u'tab-fill-dark', u'вкладка формы', NAVY, dark_backdrops),
+)
+
+for token, label, ink, backdrops in BUTTONS:
+    base, alpha = min(fill_stops(token), key=lambda st: st[1])
+    for where, bd in backdrops.items():
         rows.append((u'%s на подложке «%s»' % (label, where),
                      ratio(ink, over(base, alpha, bd))))
 
