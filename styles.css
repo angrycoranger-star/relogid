@@ -98,7 +98,6 @@ body {
   content: "";
   position: absolute;
   z-index: -1;
-  border-radius: 50%;
   pointer-events: none;
 }
 .hero::before {
@@ -106,56 +105,128 @@ body {
   height: 620px;
   top: -260px;
   right: -140px;
-  background: radial-gradient(circle, rgba(4, 145, 130, .34) 0%, rgba(4, 145, 130, 0) 68%);
+  background: radial-gradient(circle closest-side,
+              rgba(4, 145, 130, 0.34) 0%,
+              rgba(4, 145, 130, 0.2992) 18%,
+              rgba(4, 145, 130, 0.2312) 34%,
+              rgba(4, 145, 130, 0.1632) 48%,
+              rgba(4, 145, 130, 0.102) 62%,
+              rgba(4, 145, 130, 0.0578) 74%,
+              rgba(4, 145, 130, 0.0272) 85%,
+              rgba(4, 145, 130, 0.0102) 93%,
+              rgba(4, 145, 130, 0) 100%);
 }
 .hero::after {
   width: 560px;
   height: 560px;
   bottom: -300px;
   left: -160px;
-  background: radial-gradient(circle, rgba(6, 30, 76, .21) 0%, rgba(6, 30, 76, 0) 68%);
+  background: radial-gradient(circle closest-side,
+              rgba(6, 30, 76, 0.21) 0%,
+              rgba(6, 30, 76, 0.1848) 18%,
+              rgba(6, 30, 76, 0.1428) 34%,
+              rgba(6, 30, 76, 0.1008) 48%,
+              rgba(6, 30, 76, 0.063) 62%,
+              rgba(6, 30, 76, 0.0357) 74%,
+              rgba(6, 30, 76, 0.0168) 85%,
+              rgba(6, 30, 76, 0.0063) 93%,
+              rgba(6, 30, 76, 0) 100%);
 }
 .section:not(.section--light):not(.section--navy)::before {
   width: 1100px;
   height: 620px;
   top: 12%;
   right: -260px;
-  background: radial-gradient(ellipse at center, rgba(4, 145, 130, .26) 0%, rgba(4, 145, 130, 0) 68%);
+  background: radial-gradient(ellipse closest-side at center,
+              rgba(4, 145, 130, 0.26) 0%,
+              rgba(4, 145, 130, 0.2288) 18%,
+              rgba(4, 145, 130, 0.1768) 34%,
+              rgba(4, 145, 130, 0.1248) 48%,
+              rgba(4, 145, 130, 0.078) 62%,
+              rgba(4, 145, 130, 0.0442) 74%,
+              rgba(4, 145, 130, 0.0208) 85%,
+              rgba(4, 145, 130, 0.0078) 93%,
+              rgba(4, 145, 130, 0) 100%);
 }
 .section:not(.section--light):not(.section--navy)::after {
   width: 900px;
   height: 560px;
   bottom: -180px;
   left: -300px;
-  background: radial-gradient(ellipse at center, rgba(6, 30, 76, .18) 0%, rgba(6, 30, 76, 0) 68%);
+  background: radial-gradient(ellipse closest-side at center,
+              rgba(6, 30, 76, 0.18) 0%,
+              rgba(6, 30, 76, 0.1584) 18%,
+              rgba(6, 30, 76, 0.1224) 34%,
+              rgba(6, 30, 76, 0.0864) 48%,
+              rgba(6, 30, 76, 0.054) 62%,
+              rgba(6, 30, 76, 0.0306) 74%,
+              rgba(6, 30, 76, 0.0144) 85%,
+              rgba(6, 30, 76, 0.0054) 93%,
+              rgba(6, 30, 76, 0) 100%);
 }
 .section--light::before {
   width: 1080px;
   height: 640px;
   top: 8%;
   left: 34%;
-  background: radial-gradient(ellipse at center, rgba(4, 145, 130, .28) 0%, rgba(4, 145, 130, 0) 68%);
+  background: radial-gradient(ellipse closest-side at center,
+              rgba(4, 145, 130, 0.28) 0%,
+              rgba(4, 145, 130, 0.2464) 18%,
+              rgba(4, 145, 130, 0.1904) 34%,
+              rgba(4, 145, 130, 0.1344) 48%,
+              rgba(4, 145, 130, 0.084) 62%,
+              rgba(4, 145, 130, 0.0476) 74%,
+              rgba(4, 145, 130, 0.0224) 85%,
+              rgba(4, 145, 130, 0.0084) 93%,
+              rgba(4, 145, 130, 0) 100%);
 }
 .section--light::after {
   width: 900px;
   height: 600px;
   bottom: -220px;
   left: -320px;
-  background: radial-gradient(ellipse at center, rgba(6, 30, 76, .20) 0%, rgba(6, 30, 76, 0) 68%);
+  background: radial-gradient(ellipse closest-side at center,
+              rgba(6, 30, 76, 0.2) 0%,
+              rgba(6, 30, 76, 0.176) 18%,
+              rgba(6, 30, 76, 0.136) 34%,
+              rgba(6, 30, 76, 0.096) 48%,
+              rgba(6, 30, 76, 0.06) 62%,
+              rgba(6, 30, 76, 0.034) 74%,
+              rgba(6, 30, 76, 0.016) 85%,
+              rgba(6, 30, 76, 0.006) 93%,
+              rgba(6, 30, 76, 0) 100%);
 }
 .section--navy::before {
   width: 820px;
   height: 820px;
   top: -320px;
   right: -240px;
-  background: radial-gradient(circle, rgba(4, 145, 130, .45) 0%, rgba(4, 145, 130, 0) 66%);
+  background: radial-gradient(circle closest-side,
+              rgba(4, 145, 130, 0.45) 0%,
+              rgba(4, 145, 130, 0.396) 18%,
+              rgba(4, 145, 130, 0.306) 34%,
+              rgba(4, 145, 130, 0.216) 48%,
+              rgba(4, 145, 130, 0.135) 62%,
+              rgba(4, 145, 130, 0.0765) 74%,
+              rgba(4, 145, 130, 0.036) 85%,
+              rgba(4, 145, 130, 0.0135) 93%,
+              rgba(4, 145, 130, 0) 100%);
 }
 .section--navy::after {
   width: 640px;
   height: 640px;
   bottom: -340px;
   left: -200px;
-  background: radial-gradient(circle, rgba(4, 145, 130, .26) 0%, rgba(4, 145, 130, 0) 66%);
+  background: radial-gradient(circle closest-side,
+              rgba(4, 145, 130, 0.26) 0%,
+              rgba(4, 145, 130, 0.2288) 18%,
+              rgba(4, 145, 130, 0.1768) 34%,
+              rgba(4, 145, 130, 0.1248) 48%,
+              rgba(4, 145, 130, 0.078) 62%,
+              rgba(4, 145, 130, 0.0442) 74%,
+              rgba(4, 145, 130, 0.0208) 85%,
+              rgba(4, 145, 130, 0.0078) 93%,
+              rgba(4, 145, 130, 0) 100%);
 }
 
 /* Содержимое секций лежит над подсветкой. */

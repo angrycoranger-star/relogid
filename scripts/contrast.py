@@ -39,7 +39,8 @@ def bottom_alpha(css_value):
     return min(alphas)
 
 # Самое сильное пятно подсветки, попадающее под карточки.
-orbs = [float(a) for a in re.findall(r'radial-gradient\((?:circle|ellipse at center),\s*rgba\(4, 145, 130,\s*([\d.]+)\)', CSS)]
+orbs = [float(a) for a in re.findall(
+    r'radial-gradient\([^,]*,\s*rgba\(4, 145, 130,\s*([\d.]+)\)\s*0%', CSS)]
 teal_orb = max(o for o in orbs if o < .4)   # тёмная секция считается отдельно
 
 GLASS = bottom_alpha(token('glass-fill'))
