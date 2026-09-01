@@ -516,6 +516,53 @@ textarea:focus-visible {
 }
 .trust__text { color: var(--text-muted); margin: 0; max-width: 380px; }
 
+/* ===== Вопросы и ответы ===== */
+/* Аккордеон на <details>: раскрывается без скриптов, доступен с клавиатуры,
+   и весь текст ответов лежит в разметке — поисковику видно закрытые тоже. */
+.faq { display: grid; gap: 12px; }
+.faq__item {
+  background: var(--glass-fill);
+  border: var(--glass-edge);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-ring), var(--glass-top), var(--glass-shadow);
+  overflow: hidden;
+}
+.faq__q {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+/* Убираем встроенный треугольник — рисуем свой знак, одинаковый во всех браузерах. */
+.faq__q::-webkit-details-marker { display: none; }
+.faq__q::after {
+  content: "";
+  flex: none;
+  width: 11px;
+  height: 11px;
+  margin: 6px 0 0 auto;
+  border-right: 2px solid var(--accent-on-glass);
+  border-bottom: 2px solid var(--accent-on-glass);
+  transform: rotate(45deg);
+  transform-origin: 60% 60%;
+  transition: transform .2s ease;
+}
+.faq__item[open] .faq__q::after { transform: rotate(-135deg); }
+.faq__q:hover { color: var(--accent-on-glass); }
+.faq__q:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+.faq__a {
+  padding: 0 22px 20px;
+  color: var(--text-muted);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.faq__a p { margin: 0; max-width: 78ch; }
+
 /* ===== Форма ===== */
 /* Тёмное стекло: та же конструкция, что и на светлых секциях, только заливка
    светлая и полупрозрачная поверх тёмно-синего — панель проявляется краем. */
@@ -1043,3 +1090,11 @@ textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .benefit:hover, .step:hover, .card:hover { transform: none; }
 }
+
+.faq__more { margin: 12px 0 0; font-size: 15px; }
+.faq__more a {
+  color: var(--accent-on-glass);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.faq__more a:hover { color: var(--navy); }

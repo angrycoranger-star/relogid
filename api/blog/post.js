@@ -48,7 +48,17 @@ module.exports = async (req, res) => {
   if (!post) return notFound(res);
 
   const published = formatDate(post.published_at);
-  const jsonLd = JSON.stringify({
+  // Две разметки: сама статья и хлебные крошки. Вторая нужна, чтобы в выдаче
+  // вместо голого адреса показывался путь «Relogid → Блог → заголовок».
+  const jsonLd = JSON.stringify([{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Relogid', item: 'https://relogid.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Блог', item: 'https://relogid.com/blog' },
+      { '@type': 'ListItem', position: 3, name: post.title }
+    ]
+  }, {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
@@ -63,7 +73,7 @@ module.exports = async (req, res) => {
       name: 'Relogid',
       logo: { '@type': 'ImageObject', url: 'https://relogid.com/assets/logo.svg' }
     }
-  }).replace(/</g, '\\u003c');
+  }]).replace(/</g, '\\u003c');
 
   const body = `      <article class="post">
         <div class="container container--narrow">
