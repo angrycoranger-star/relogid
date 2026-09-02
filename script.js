@@ -26,6 +26,25 @@
 
   var t = TEXT[LANG];
 
+  /* ---------- Движение ----------
+     Пилюля переключателя переезжает сама, средствами стилей: скрипту нужно
+     лишь сказать, какая половина выбрана. Появление панели включается только
+     после действия пользователя — при первой отрисовке содержимое должно
+     просто быть на месте, без выезда. */
+  function markSwitch(button) {
+    var track = button && button.closest ? button.closest('.switch') : null;
+    if (!track) return;
+    var halves = track.querySelectorAll('.switch__btn');
+    track.dataset.active = String(Array.prototype.indexOf.call(halves, button));
+  }
+
+  function playEntrance(el) {
+    if (!el) return;
+    el.classList.remove('is-entering');
+    void el.offsetWidth;            // перезапуск анимации на том же элементе
+    el.classList.add('is-entering');
+  }
+
   /* ---------- Переключатель сегментов: компании / частные лица ---------- */
   var segmentButtons = document.querySelectorAll('[data-segment]');
   var panels = {
@@ -33,11 +52,12 @@
     b2c: document.getElementById('panel-b2c')
   };
 
-  function setSegment(segment) {
+  function setSegment(segment, animate) {
     segmentButtons.forEach(function (btn) {
       var active = btn.dataset.segment === segment;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
+      if (active) markSwitch(btn);
     });
 
     Object.keys(panels).forEach(function (key) {
@@ -46,15 +66,16 @@
       var active = key === segment;
       panel.classList.toggle('is-hidden', !active);
       panel.hidden = !active;
+      if (active && animate) playEntrance(panel);
     });
 
     // Форма подстраивается под выбранный сегмент
-    setFormType(segment === 'b2b' ? 'company' : 'person');
+    setFormType(segment === 'b2b' ? 'company' : 'person', animate);
   }
 
   segmentButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setSegment(btn.dataset.segment);
+      setSegment(btn.dataset.segment, true);
     });
   });
 
@@ -67,7 +88,7 @@
   var typeInput = document.getElementById('lead-type');
   var note = document.getElementById('form-note');
 
-  function setFormType(type) {
+  function setFormType(type, animate) {
     if (!typeInput) return;
     typeInput.value = type;
 
@@ -75,6 +96,7 @@
       var active = btn.dataset.formType === type;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
+      if (active) markSwitch(btn);
     });
 
     Object.keys(fieldGroups).forEach(function (key) {
@@ -83,6 +105,7 @@
       var active = key === type;
       group.classList.toggle('is-hidden', !active);
       group.hidden = !active;
+      if (active && animate) playEntrance(group);
       // Скрытые поля отключаем: они не валидируются и не попадают в FormData
       group.querySelectorAll('input, select, textarea').forEach(function (el) {
         el.disabled = !active;
@@ -97,7 +120,7 @@
 
   formButtons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      setFormType(btn.dataset.formType);
+      setFormType(btn.dataset.formType, true);
     });
   });
 

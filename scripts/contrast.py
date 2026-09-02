@@ -118,6 +118,13 @@ for token, label, ink, backdrops in BUTTONS:
 panel_glow = over(WHITE, .06, over(TEAL, .45, NAVY))   # самый прозрачный край панели
 panel_plain = over(WHITE, .06, NAVY)
 
+# Заливку пилюли читаем из её собственного правила, а не поиском по всему
+# файлу: иначе регулярка цепляет чужие градиенты и проверка врёт.
+def rule(selector):
+    m = re.search(re.escape(selector) + r'\s*\{([^}]*)\}', CSS, re.S)
+    assert m, u'нет правила ' + selector
+    return m.group(1)
+
 def alpha_of(pattern):
     m = re.search(pattern, CSS, re.S)
     assert m, u'не найдено в стилях: ' + pattern
@@ -125,9 +132,10 @@ def alpha_of(pattern):
 
 underline = alpha_of(r'border-bottom: 1\.5px solid rgba\(255, 255, 255, ([\d.]+)\)')
 placeholder = alpha_of(r'\.section--navy \.field ::placeholder \{ color: rgba\(255, 255, 255, ([\d.]+)\)')
-pill_ring = alpha_of(r'box-shadow: 0 0 0 1px rgba\(255, 255, 255, ([\d.]+)\), inset 0 1px 0')
+pill_ring = float(re.search(r'box-shadow: 0 0 0 1px rgba\(255, 255, 255, ([\d.]+)\)',
+                            rule('.switch--form::before')).group(1))
 pill_fill = min(float(a) for a in re.findall(
-    r'rgba\(255, 255, 255, ([\d.]+)\) 100%\);\n  -webkit-backdrop-filter', CSS))
+    r'rgba\(255, 255, 255, ([\d.]+)\)', rule('.switch--form::before')))
 
 for where, bd in ((u'без пятна', panel_plain), (u'в пятне', panel_glow)):
     rows.append((u'введённый текст в поле, %s' % where, ratio(WHITE, bd)))
